@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-11-28T13:54:03-06:00",
+ "fetched_at": "2026-11-28T15:56:34-06:00",
  "season": 2026,
  "teams": {
   "washington": {
    "record": "7-4",
    "conf_record": null,
-   "standing": "7th in Big Ten",
+   "standing": "8th in Big Ten",
    "games": [
     {
      "id": "401858437",
@@ -890,9 +890,9 @@
    ]
   },
   "calvin": {
-   "record": "10-0",
+   "record": "10-1",
    "conf_record": null,
-   "standing": "5th in Div II/III",
+   "standing": "12th in Div II/III",
    "games": [
     {
      "id": "401908738",
@@ -1217,47 +1217,32 @@
      "broadcasts": [
       "ESPN+"
      ],
-     "state": "in",
-     "status": "6:04 - 2nd",
-     "pf": null,
-     "pa": null,
-     "result": null,
-     "clock": "6:04",
-     "period": 2,
+     "state": "post",
+     "status": "Final",
+     "pf": 33,
+     "pa": 43,
+     "result": "L",
+     "clock": "0:00",
+     "period": 4,
      "group": "35",
      "round": "NCAA second round",
      "live_stats": "https://calvinknights.com/sidearmstats/football/summary",
-     "live_feed": {
-      "type": "sidearm",
-      "url": "https://sidearmstats.com/calvinu/football/game.json"
-     },
-     "odds": {
-      "win_prob": {
-       "source": "Hansen Ratings",
-       "pct": 50.7
-      },
-      "projection": {
-       "source": "Hansen Ratings",
-       "mine": 31,
-       "opp": 30,
-       "total": 60.6
-      }
-     }
+     "live_feed": null
     }
    ],
-   "played": 10,
-   "pf": 472,
-   "pa": 156,
-   "diff": 316,
+   "played": 11,
+   "pf": 505,
+   "pa": 199,
+   "diff": 306,
    "wins": 10,
-   "losses": 0,
+   "losses": 1,
    "ties": 0,
    "players": [
     {
      "label": "Passing",
      "name": "Thomas Vaccaro",
      "jersey": "13",
-     "line": "241/331, 3328 yds, 10.1 YPA, 45 TD, 5 INT, 199.11 rating",
+     "line": "286/393, 3841 yds, 9.8 YPA, 49 TD, 6 INT, 192.96 rating",
      "position": "QB",
      "year": "Junior",
      "headshot": "https://calvinknights.com/images/2026/8/13/Vaccaro__Thomas.jpg?width=200&quality=90"
@@ -1266,7 +1251,7 @@
      "label": "Rushing",
      "name": "Hayden Slegers",
      "jersey": "2",
-     "line": "95 car, 451 yds, 0 TD, 4.7 avg",
+     "line": "106 car, 526 yds, 0 TD, 5.0 avg",
      "position": "RB",
      "year": "Junior",
      "headshot": "https://calvinknights.com/images/2026/8/13/Slegers__Hayden.jpg?width=200&quality=90"
@@ -1275,7 +1260,7 @@
      "label": "Receiving",
      "name": "Hunter Hogan",
      "jersey": "7",
-     "line": "72 rec, 1003 yds, 14 TD, 13.93 avg",
+     "line": "88 rec, 1237 yds, 16 TD, 14.06 avg",
      "position": "WR",
      "year": "Redshirt Junior",
      "headshot": "https://calvinknights.com/images/2026/8/13/Hogan__Hunter.jpg?width=200&quality=90"
@@ -1284,7 +1269,7 @@
      "label": "Tackles",
      "name": "Carson Schnurstein",
      "jersey": "2",
-     "line": "78.0 tackles, 5.5 TFL, 3.0 sacks",
+     "line": "88.0 tackles, 6.0 TFL, 3.0 sacks",
      "position": "LB",
      "year": "Junior",
      "headshot": "https://calvinknights.com/images/2026/8/13/Schnurstein__Carson.jpg?width=200&quality=90"
@@ -1293,7 +1278,7 @@
      "label": "Sacks",
      "name": "Kaden McCullough",
      "jersey": "30",
-     "line": "5.0 sacks, 7.0 TFL, 46.0 tackles",
+     "line": "5.0 sacks, 7.5 TFL, 54.0 tackles",
      "position": "LB",
      "year": "Junior",
      "headshot": "https://calvinknights.com/images/2026/8/13/McCullough__Kaden.jpg?width=200&quality=90"
@@ -1302,7 +1287,7 @@
      "label": "Interceptions",
      "name": "Caden Kolanowski",
      "jersey": "15",
-     "line": "5 INT, 4 PBU, 35.0 tackles",
+     "line": "5 INT, 5 PBU, 43.0 tackles",
      "position": "DB",
      "year": "Redshirt Junior",
      "headshot": "https://calvinknights.com/images/2026/8/13/Kolanowski__Caden.jpg?width=200&quality=90"
@@ -1310,7 +1295,7 @@
    ]
   },
   "hope": {
-   "record": "9-1",
+   "record": "9-2",
    "conf_record": null,
    "standing": null,
    "games": [
@@ -1670,7 +1655,7 @@
      "label": "Passing",
      "name": "Alex Thole",
      "jersey": "4",
-     "line": "162/232, 2125 yds, 9.2 YPA, 12 TD, 2 INT, 162.11 rating",
+     "line": "183/270, 2307 yds, 8.5 YPA, 12 TD, 3 INT, 152.00 rating",
      "position": "QB",
      "year": "Senior",
      "headshot": "https://athletics.hope.edu/images/2026/8/25/Thole_Alex.jpg?width=200&quality=90"
@@ -1679,7 +1664,7 @@
      "label": "Rushing",
      "name": "AJ Martel",
      "jersey": "8",
-     "line": "118 car, 665 yds, 10 TD, 5.6 avg",
+     "line": "123 car, 679 yds, 10 TD, 5.5 avg",
      "position": "RB",
      "year": "Junior",
      "headshot": "https://athletics.hope.edu/images/2026/8/25/Martel_AJ.jpg?width=200&quality=90"
@@ -1688,7 +1673,7 @@
      "label": "Receiving",
      "name": "Trevor Griffiths",
      "jersey": "2",
-     "line": "31 rec, 575 yds, 3 TD, 18.55 avg",
+     "line": "37 rec, 630 yds, 3 TD, 17.03 avg",
      "position": "WR",
      "year": "Senior",
      "headshot": "https://athletics.hope.edu/images/2026/8/25/Griffiths_Trevor.jpg?width=200&quality=90"
@@ -1697,7 +1682,7 @@
      "label": "Tackles",
      "name": "Nolan Vis",
      "jersey": "5",
-     "line": "71.0 tackles, 5.0 TFL, 0.5 sacks",
+     "line": "79.0 tackles, 5.0 TFL, 0.5 sacks",
      "position": "LB",
      "year": "Sophomore",
      "headshot": "https://athletics.hope.edu/images/2026/8/25/Vis_Nolan.jpg?width=200&quality=90"
@@ -1715,7 +1700,7 @@
      "label": "Interceptions",
      "name": "Nolan Vis",
      "jersey": "5",
-     "line": "1 INT, 0 PBU, 71.0 tackles",
+     "line": "1 INT, 0 PBU, 79.0 tackles",
      "position": "LB",
      "year": "Sophomore",
      "headshot": "https://athletics.hope.edu/images/2026/8/25/Vis_Nolan.jpg?width=200&quality=90"
@@ -1725,7 +1710,7 @@
   "wheaton": {
    "record": "10-0",
    "conf_record": null,
-   "standing": "5th in Div II/III",
+   "standing": "10th in Div II/III",
    "games": [
     {
      "id": "401907850",
@@ -2048,11 +2033,11 @@
       "ESPN+"
      ],
      "state": "in",
-     "status": "0:17 - 2nd",
+     "status": "End of 2nd",
      "pf": null,
      "pa": null,
      "result": null,
-     "clock": "0:17",
+     "clock": "0:00",
      "period": 2,
      "group": "35",
      "round": "NCAA second round",
@@ -2084,7 +2069,7 @@
      "label": "Passing",
      "name": "Mark Forcucci",
      "jersey": "5",
-     "line": "153/240, 1984 yds, 8.3 YPA, 16 TD, 5 INT, 151.02 rating",
+     "line": "178/276, 2231 yds, 8.1 YPA, 21 TD, 7 INT, 152.43 rating",
      "position": "QB",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Forcucci_Mark.jpg?width=200&quality=90"
@@ -2093,7 +2078,7 @@
      "label": "Rushing",
      "name": "Matt Crider",
      "jersey": "32",
-     "line": "117 car, 539 yds, 9 TD, 4.6 avg",
+     "line": "119 car, 550 yds, 9 TD, 4.6 avg",
      "position": "RB",
      "year": "Junior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Crider_Matt.jpg?width=200&quality=90"
@@ -2102,7 +2087,7 @@
      "label": "Receiving",
      "name": "Seth Kortenhoeven",
      "jersey": "4",
-     "line": "52 rec, 775 yds, 6 TD, 14.90 avg",
+     "line": "60 rec, 896 yds, 10 TD, 14.93 avg",
      "position": "WR",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Kortenhoeven_Seth.jpg?width=200&quality=90"
@@ -2111,7 +2096,7 @@
      "label": "Tackles",
      "name": "Zeke Harris",
      "jersey": "8",
-     "line": "97.0 tackles, 16.0 TFL, 3.5 sacks",
+     "line": "111.0 tackles, 16.0 TFL, 3.5 sacks",
      "position": "LB",
      "year": "Junior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Harris_Zeke.jpg?width=200&quality=90"
@@ -2120,7 +2105,7 @@
      "label": "Sacks",
      "name": "Rex Kroger",
      "jersey": "2",
-     "line": "6.0 sacks, 11.0 TFL, 46.0 tackles",
+     "line": "6.0 sacks, 14.0 TFL, 54.0 tackles",
      "position": "DL",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Kroger_Rex.jpg?width=200&quality=90"
@@ -2129,7 +2114,7 @@
      "label": "Interceptions",
      "name": "David Harvin II",
      "jersey": "13",
-     "line": "3 INT, 8 PBU, 29.0 tackles",
+     "line": "4 INT, 8 PBU, 32.0 tackles",
      "position": "DB",
      "year": "Junior",
      "headshot": "https://athletics.wheaton.edu/images/2025/8/16/HarvinDavid_WyvBL.jpg?width=200&quality=90"
@@ -2201,7 +2186,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-11-28T13:54:21-06:00",
+  "fetched": "2026-11-28T15:56:45-06:00",
   "teams": {
    "calvin": {
     "predictive": {
