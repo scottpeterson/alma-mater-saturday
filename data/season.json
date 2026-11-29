@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-28T22:59:28-06:00",
+ "fetched_at": "2026-11-29T08:01:22-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -383,7 +383,7 @@
      "jersey": "1",
      "year": "Junior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5079653.png",
-     "line": "188/294, 2182 YDS, 7.4 YPA, 14 TD, 5 INT"
+     "line": "216/333, 2452 YDS, 7.4 YPA, 17 TD, 5 INT"
     },
     {
      "label": "Rushing",
@@ -392,7 +392,7 @@
      "jersey": "1",
      "year": "Junior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5079653.png",
-     "line": "92 CAR, 361 YDS, 3 TD"
+     "line": "105 CAR, 389 YDS, 4 TD"
     },
     {
      "label": "Receiving",
@@ -401,7 +401,7 @@
      "jersey": "8",
      "year": "Sophomore",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5141559.png",
-     "line": "61 REC, 910 YDS, 5 TD"
+     "line": "68 REC, 1057 YDS, 6 TD"
     },
     {
      "label": "Tackles",
@@ -410,7 +410,7 @@
      "jersey": "7",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5152504.png",
-     "line": "78 tackles"
+     "line": "86 tackles"
     },
     {
      "label": "Sacks",
@@ -830,10 +830,14 @@
      "odds": {
       "line": {
        "provider": "DraftKings",
-       "details": "IU -11.5",
+       "details": "IU -13.5",
        "over_under": 39.5,
-       "home_ml": 330,
-       "away_ml": -425
+       "home_ml": 390,
+       "away_ml": -520
+      },
+      "win_prob": {
+       "source": "ESPN matchup predictor",
+       "pct": 83.4
       }
      }
     }
@@ -853,7 +857,7 @@
      "jersey": "10",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4685401.png",
-     "line": "131/219, 1981 YDS, 9.0 YPA, 20 TD, 2 INT"
+     "line": "148/241, 2265 YDS, 9.4 YPA, 23 TD, 2 INT"
     },
     {
      "label": "Rushing",
@@ -862,7 +866,7 @@
      "jersey": "29",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5091725.png",
-     "line": "165 CAR, 880 YDS, 4 TD"
+     "line": "176 CAR, 924 YDS, 4 TD"
     },
     {
      "label": "Receiving",
@@ -871,7 +875,7 @@
      "jersey": "80",
      "year": "Junior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5146735.png",
-     "line": "59 REC, 1117 YDS, 11 TD"
+     "line": "64 REC, 1246 YDS, 13 TD"
     },
     {
      "label": "Tackles",
@@ -880,7 +884,7 @@
      "jersey": "46",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4819232.png",
-     "line": "77 tackles"
+     "line": "88 tackles"
     },
     {
      "label": "Sacks",
@@ -893,12 +897,12 @@
     },
     {
      "label": "Interceptions",
-     "name": "Amare Ferrell",
+     "name": "Preston Zachman",
      "position": "DB",
-     "jersey": "1",
+     "jersey": "6",
      "year": "Senior",
-     "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4870711.png",
-     "line": "3 INT"
+     "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4605838.png",
+     "line": "4 INT"
     }
    ]
   },
@@ -2219,7 +2223,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-11-28T22:59:40-06:00",
+  "fetched": "2026-11-29T08:01:32-06:00",
   "teams": {
    "calvin": {
     "predictive": {
