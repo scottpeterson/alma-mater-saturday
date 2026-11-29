@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-29T08:01:22-06:00",
+ "fetched_at": "2026-11-29T14:22:33-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -829,11 +829,11 @@
      "live_feed": null,
      "odds": {
       "line": {
-       "provider": "DraftKings",
+       "provider": "Draft Kings",
        "details": "IU -13.5",
        "over_under": 39.5,
-       "home_ml": 390,
-       "away_ml": -520
+       "home_ml": 425,
+       "away_ml": -575
       },
       "win_prob": {
        "source": "ESPN matchup predictor",
@@ -2160,43 +2160,24 @@
   }
  },
  "polls": {
-  "CFP Rankings": {
-   "name": "Playoff Committee Rankings",
-   "week": 13,
-   "date": "2026-11-24T08:00Z",
+  "AP Poll": {
+   "name": "AP Top 25",
+   "week": 14,
+   "date": "2026-11-29T08:00Z",
    "ranks": {
-    "indiana": 14,
-    "washington": 24
+    "indiana": 10,
+    "washington": 19
    },
    "receiving_votes": {}
   },
-  "AP Poll": {
-   "name": "AP Top 25",
-   "week": 13,
-   "date": "2026-11-22T08:00Z",
-   "ranks": {
-    "indiana": 12
-   },
-   "receiving_votes": {
-    "washington": 39.0
-   }
-  },
   "AFCA Coaches Poll": {
    "name": "AFCA Coaches Poll",
-   "week": 13,
-   "date": "2026-11-22T08:00Z",
+   "week": 14,
+   "date": "2026-11-29T08:00Z",
    "ranks": {
-    "indiana": 12
+    "indiana": 9,
+    "washington": 22
    },
-   "receiving_votes": {
-    "washington": 68.0
-   }
-  },
-  "FCS Coaches Poll": {
-   "name": "FCS Coaches Poll",
-   "week": 13,
-   "date": "2026-11-23T08:00Z",
-   "ranks": {},
    "receiving_votes": {}
   }
  },
@@ -2223,7 +2204,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-11-29T08:01:32-06:00",
+  "fetched": "2026-11-29T14:22:45-06:00",
   "teams": {
    "calvin": {
     "predictive": {
@@ -2278,16 +2259,16 @@
      "Future NCSOS": 0.984039675591228
     },
     "simulation": {
-     "Rating": 31.6605677306976,
-     "AdjO": 46.2173836786581,
-     "AdjD": 14.6727598150494,
-     "AdjHFA": 1.26799978589155,
+     "Rating": 29.6518735942362,
+     "AdjO": 46.6284152589646,
+     "AdjD": 16.9425740119467,
+     "AdjHFA": 1.23966126291652,
      "R40W%": 1,
-     "R32W%": 0.5298,
-     "R16W%": 0.0849,
-     "R8W%": 0.0439,
-     "R4W%": 0.019,
-     "R2W%": 0.0039
+     "R32W%": 0,
+     "R16W%": 0,
+     "R8W%": 0,
+     "R4W%": 0,
+     "R2W%": 0
     }
    },
    "hope": {
@@ -2343,16 +2324,16 @@
      "Future NCSOS": 0.999534295679651
     },
     "simulation": {
-     "Rating": 33.445752284428,
-     "AdjO": 42.8877409064254,
-     "AdjD": 9.61768702606996,
-     "AdjHFA": 1.0003405802329,
+     "Rating": 33.9510641765906,
+     "AdjO": 40.8646447041511,
+     "AdjD": 6.79650201678355,
+     "AdjHFA": 1.05044556394758,
      "R40W%": 1,
-     "R32W%": 0.0786,
-     "R16W%": 0.0469,
-     "R8W%": 0.0235,
-     "R4W%": 0.0117,
-     "R2W%": 0.0038
+     "R32W%": 0,
+     "R16W%": 0,
+     "R8W%": 0,
+     "R4W%": 0,
+     "R2W%": 0
     }
    },
    "wheaton": {
@@ -2408,16 +2389,16 @@
      "Future NCSOS": 0.889294868452759
     },
     "simulation": {
-     "Rating": 39.3196178306227,
-     "AdjO": 43.3812651895877,
-     "AdjD": 5.33253214264647,
-     "AdjHFA": 0.779880953374397,
+     "Rating": 41.108177434274,
+     "AdjO": 45.2710513114219,
+     "AdjD": 5.08628052701313,
+     "AdjHFA": 0.850791862220385,
      "R40W%": 1,
-     "R32W%": 0.9133,
-     "R16W%": 0.617,
-     "R8W%": 0.3579,
-     "R4W%": 0.0916,
-     "R2W%": 0.0337
+     "R32W%": 1,
+     "R16W%": 0.7641,
+     "R8W%": 0.4014,
+     "R4W%": 0.1218,
+     "R2W%": 0.0567
     }
    }
   },
