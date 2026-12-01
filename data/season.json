@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-29T14:22:33-06:00",
+ "fetched_at": "2026-11-30T19:46:30-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -829,11 +829,11 @@
      "live_feed": null,
      "odds": {
       "line": {
-       "provider": "Draft Kings",
-       "details": "IU -13.5",
-       "over_under": 39.5,
-       "home_ml": 425,
-       "away_ml": -575
+       "provider": "DraftKings",
+       "details": "IU -14",
+       "over_under": 38.5,
+       "home_ml": 455,
+       "away_ml": -625
       },
       "win_prob": {
        "source": "ESPN matchup predictor",
@@ -2083,13 +2083,13 @@
      "odds": {
       "win_prob": {
        "source": "Hansen Ratings",
-       "pct": 77.4
+       "pct": 77.6
       },
       "projection": {
        "source": "Hansen Ratings",
        "mine": 30,
        "opp": 18,
-       "total": 48.1
+       "total": 47.9
       }
      }
     }
@@ -2204,7 +2204,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-11-29T14:22:45-06:00",
+  "fetched": "2026-11-30T19:46:44-06:00",
   "teams": {
    "calvin": {
     "predictive": {
@@ -2222,24 +2222,25 @@
      "Elo+": 2052.5072725515
     },
     "resume": {
-     "Week": "Round 1",
-     "Rank": 11,
+     "Week": "Round 2",
+     "Rank": 17,
      "Prev": "11",
      "Conf": "MIAA",
      "Region": 4,
-     "MOV+": -5.17155347659165,
-     "SOR": 0.451433520150052,
-     "E+": 0.4,
-     "G+": 1,
+     "MOV+": -6.32218270500972,
+     "Parcells": 38.6263712356888,
+     "SOR": 0.712948971300127,
+     "E+": 0.363636363636364,
+     "G+": 0.909090909090909,
      "A+": 1,
      "BA": 0,
-     "EAW": 0.806935347583863,
-     "GAW": 2.50351448996604,
-     "AAW": 4.95891364398383,
+     "EAW": 0.252671127822143,
+     "GAW": 2.34744140634382,
+     "AAW": 4.92853572865665,
      "Wins": 10,
-     "Losses": 0,
+     "Losses": 1,
      "DIII W": 10,
-     "DIII L": 0,
+     "DIII L": 1,
      "Conf W": 7,
      "Conf L": 0
     },
@@ -2287,24 +2288,25 @@
      "Elo+": 2078.2207329778
     },
     "resume": {
-     "Week": "Round 1",
-     "Rank": 19,
+     "Week": "Round 2",
+     "Rank": 22,
      "Prev": "19",
      "Conf": "MIAA",
      "Region": 4,
-     "MOV+": -5.18672315050554,
-     "SOR": 0.832693359502474,
-     "E+": 0.3,
+     "MOV+": -5.14681903474707,
+     "Parcells": 33.3549796503683,
+     "SOR": 0.87411158832676,
+     "E+": 0.363636363636364,
      "G+": 1,
      "A+": 1,
      "BA": 0,
-     "EAW": -0.0627361834724454,
-     "GAW": 2.14427963032754,
-     "AAW": 5.13027112320644,
+     "EAW": -0.232348345819887,
+     "GAW": 2.10380057775981,
+     "AAW": 5.13993553467636,
      "Wins": 9,
-     "Losses": 1,
+     "Losses": 2,
      "DIII W": 9,
-     "DIII L": 1,
+     "DIII L": 2,
      "Conf W": 6,
      "Conf L": 1
     },
@@ -2352,23 +2354,24 @@
      "Elo+": 2524.64333338292
     },
     "resume": {
-     "Week": "Round 1",
-     "Rank": 3,
+     "Week": "Round 2",
+     "Rank": 4,
      "Prev": "3",
      "Conf": "CCIW",
      "Region": 5,
-     "MOV+": 0.849212180248311,
-     "SOR": 0.0784363149358482,
-     "E+": 0.4,
+     "MOV+": 1.00401884764936,
+     "Parcells": 50.7078796888958,
+     "SOR": 0.125451468879469,
+     "E+": 0.454545454545455,
      "G+": 1,
      "A+": 1,
      "BA": 0,
-     "EAW": 1.72582109260766,
-     "GAW": 3.49777060147584,
-     "AAW": 5.89634779336717,
-     "Wins": 10,
+     "EAW": 1.68115011243797,
+     "GAW": 3.85965779127473,
+     "AAW": 6.70544678685714,
+     "Wins": 11,
      "Losses": 0,
-     "DIII W": 10,
+     "DIII W": 11,
      "DIII L": 0,
      "Conf W": 8,
      "Conf L": 0
@@ -2403,7 +2406,7 @@
    }
   },
   "predictive_count": 3416,
-  "resume_count": 3141,
+  "resume_count": 244,
   "sos_count": 3416,
   "simulation_count": 40
  },
