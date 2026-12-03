@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-02T04:40:41-06:00",
+ "fetched_at": "2026-12-03T08:58:13-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -829,11 +829,11 @@
      "live_feed": null,
      "odds": {
       "line": {
-       "provider": "DraftKings",
+       "provider": "Draft Kings",
        "details": "IU -14",
        "over_under": 38.5,
-       "home_ml": -700,
-       "away_ml": 500
+       "home_ml": -650,
+       "away_ml": 470
       },
       "win_prob": {
        "source": "ESPN matchup predictor",
@@ -2214,7 +2214,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-02T04:41:11-06:00",
+  "fetched": "2026-12-03T08:58:25-06:00",
   "teams": {
    "calvin": {
     "predictive": {
