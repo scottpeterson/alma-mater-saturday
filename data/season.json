@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-04T14:40:13-06:00",
+ "fetched_at": "2026-12-05T14:18:21-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -829,15 +829,15 @@
      "live_feed": null,
      "odds": {
       "line": {
-       "provider": "Draft Kings",
+       "provider": "DraftKings",
        "details": "IU -14",
-       "over_under": 38.5,
+       "over_under": 39.5,
        "home_ml": -650,
        "away_ml": 470
       },
       "win_prob": {
        "source": "ESPN matchup predictor",
-       "pct": 83.4
+       "pct": 83.3
       }
      }
     }
@@ -1715,7 +1715,7 @@
   "wheaton": {
    "record": "11-0",
    "conf_record": null,
-   "standing": "5th in Div II/III",
+   "standing": "8th in Div II/III",
    "games": [
     {
      "id": "401907850",
@@ -2069,13 +2069,13 @@
      "broadcasts": [
       "ESPN+"
      ],
-     "state": "pre",
-     "status": "12/5 - 1:00 PM EST",
+     "state": "in",
+     "status": "12:47 - 4th",
      "pf": null,
      "pa": null,
      "result": null,
-     "clock": "0:00",
-     "period": 0,
+     "clock": "12:47",
+     "period": 4,
      "group": "35",
      "round": "NCAA third round",
      "live_stats": "https://www.ncaa.com/game/6664025",
@@ -2214,7 +2214,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-04T14:40:28-06:00",
+  "fetched": "2026-12-05T14:18:31-06:00",
   "teams": {
    "calvin": {
     "predictive": {
