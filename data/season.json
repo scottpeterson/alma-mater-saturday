@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-05T14:18:21-06:00",
+ "fetched_at": "2026-12-05T16:04:00-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -831,7 +831,7 @@
       "line": {
        "provider": "DraftKings",
        "details": "IU -14",
-       "over_under": 39.5,
+       "over_under": 40.5,
        "home_ml": -650,
        "away_ml": 470
       },
@@ -909,7 +909,7 @@
   "calvin": {
    "record": "10-1",
    "conf_record": null,
-   "standing": "12th in Div II/III",
+   "standing": "13th in Div II/III",
    "games": [
     {
      "id": "401908738",
@@ -1713,9 +1713,9 @@
    ]
   },
   "wheaton": {
-   "record": "11-0",
+   "record": "12-0",
    "conf_record": null,
-   "standing": "8th in Div II/III",
+   "standing": "5th in Div II/III",
    "games": [
     {
      "id": "401907850",
@@ -2069,36 +2069,24 @@
      "broadcasts": [
       "ESPN+"
      ],
-     "state": "in",
-     "status": "12:47 - 4th",
-     "pf": null,
-     "pa": null,
-     "result": null,
-     "clock": "12:47",
+     "state": "post",
+     "status": "Final",
+     "pf": 34,
+     "pa": 10,
+     "result": "W",
+     "clock": "0:00",
      "period": 4,
      "group": "35",
      "round": "NCAA third round",
      "live_stats": "https://www.ncaa.com/game/6664025",
-     "live_feed": null,
-     "odds": {
-      "win_prob": {
-       "source": "Hansen Ratings",
-       "pct": 77.6
-      },
-      "projection": {
-       "source": "Hansen Ratings",
-       "mine": 30,
-       "opp": 18,
-       "total": 47.9
-      }
-     }
+     "live_feed": null
     }
    ],
-   "played": 11,
-   "pf": 432,
-   "pa": 92,
-   "diff": 340,
-   "wins": 11,
+   "played": 12,
+   "pf": 466,
+   "pa": 102,
+   "diff": 364,
+   "wins": 12,
    "losses": 0,
    "ties": 0,
    "players": [
@@ -2106,7 +2094,7 @@
      "label": "Passing",
      "name": "Mark Forcucci",
      "jersey": "5",
-     "line": "178/276, 2231 yds, 8.1 YPA, 21 TD, 7 INT, 152.43 rating",
+     "line": "191/296, 2387 yds, 8.1 YPA, 25 TD, 7 INT, 155.41 rating",
      "position": "QB",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Forcucci_Mark.jpg?width=200&quality=90"
@@ -2124,7 +2112,7 @@
      "label": "Receiving",
      "name": "Seth Kortenhoeven",
      "jersey": "4",
-     "line": "60 rec, 896 yds, 10 TD, 14.93 avg",
+     "line": "62 rec, 919 yds, 11 TD, 14.82 avg",
      "position": "WR",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Kortenhoeven_Seth.jpg?width=200&quality=90"
@@ -2133,7 +2121,7 @@
      "label": "Tackles",
      "name": "Zeke Harris",
      "jersey": "8",
-     "line": "111.0 tackles, 16.0 TFL, 3.5 sacks",
+     "line": "123.0 tackles, 17.5 TFL, 3.5 sacks",
      "position": "LB",
      "year": "Junior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Harris_Zeke.jpg?width=200&quality=90"
@@ -2142,7 +2130,7 @@
      "label": "Sacks",
      "name": "Rex Kroger",
      "jersey": "2",
-     "line": "6.0 sacks, 14.0 TFL, 54.0 tackles",
+     "line": "7.5 sacks, 15.5 TFL, 60.0 tackles",
      "position": "DL",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Kroger_Rex.jpg?width=200&quality=90"
@@ -2151,7 +2139,7 @@
      "label": "Interceptions",
      "name": "David Harvin II",
      "jersey": "13",
-     "line": "4 INT, 8 PBU, 32.0 tackles",
+     "line": "4 INT, 8 PBU, 33.0 tackles",
      "position": "DB",
      "year": "Junior",
      "headshot": "https://athletics.wheaton.edu/images/2025/8/16/HarvinDavid_WyvBL.jpg?width=200&quality=90"
@@ -2214,7 +2202,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-05T14:18:31-06:00",
+  "fetched": "2026-12-05T16:04:14-06:00",
   "teams": {
    "calvin": {
     "predictive": {
