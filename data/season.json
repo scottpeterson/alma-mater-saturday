@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06T08:30:26-06:00",
+ "fetched_at": "2026-12-06T14:19:35-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -2099,7 +2099,18 @@
      "round": "NCAA quarterfinal",
      "live_stats": "https://www.ncaa.com/game/6664032",
      "live_feed": null,
-     "odds": null
+     "odds": {
+      "win_prob": {
+       "source": "Hansen Ratings",
+       "pct": 56.5
+      },
+      "projection": {
+       "source": "Hansen Ratings",
+       "mine": 29,
+       "opp": 26,
+       "total": 54.8
+      }
+     }
     }
    ],
    "played": 12,
@@ -2170,31 +2181,40 @@
  "polls": {
   "CFP Rankings": {
    "name": "Playoff Committee Rankings",
-   "week": 14,
-   "date": "2026-12-01T08:00Z",
+   "week": 15,
+   "date": "2026-12-06T08:00Z",
    "ranks": {
-    "indiana": 11,
+    "indiana": 9,
     "washington": 22
+   },
+   "receiving_votes": {}
+  },
+  "CFP Seedings": {
+   "name": "College Football Playoff Seedings",
+   "week": 15,
+   "date": "2026-12-06T08:00Z",
+   "ranks": {
+    "indiana": 9
    },
    "receiving_votes": {}
   },
   "AP Poll": {
    "name": "AP Top 25",
-   "week": 14,
-   "date": "2026-11-29T08:00Z",
+   "week": 15,
+   "date": "2026-12-06T08:00Z",
    "ranks": {
-    "indiana": 10,
+    "indiana": 8,
     "washington": 19
    },
    "receiving_votes": {}
   },
   "AFCA Coaches Poll": {
    "name": "AFCA Coaches Poll",
-   "week": 14,
-   "date": "2026-11-29T08:00Z",
+   "week": 15,
+   "date": "2026-12-06T08:00Z",
    "ranks": {
-    "indiana": 9,
-    "washington": 22
+    "indiana": 7,
+    "washington": 21
    },
    "receiving_votes": {}
   }
@@ -2222,7 +2242,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-06T08:30:42-06:00",
+  "fetched": "2026-12-06T14:19:46-06:00",
   "teams": {
    "calvin": {
     "predictive": {
@@ -2245,16 +2265,16 @@
      "Prev": "17",
      "Conf": "MIAA",
      "Region": 4,
-     "MOV+": -6.19883627211106,
-     "Parcells": 39.0414701651651,
-     "SOR": 0.701643878887096,
+     "MOV+": -6.19885334991473,
+     "Parcells": 39.0414255364134,
+     "SOR": 0.701644881968811,
      "E+": 0.363636363636364,
      "G+": 0.909090909090909,
      "A+": 1,
      "BA": 0,
-     "EAW": 0.287202734784215,
-     "GAW": 2.37652610544483,
-     "AAW": 4.94770386363044,
+     "EAW": 0.28720081515597,
+     "GAW": 2.37653244271323,
+     "AAW": 4.94770537810289,
      "Wins": 10,
      "Losses": 1,
      "DIII W": 10,
@@ -2311,16 +2331,16 @@
      "Prev": "22",
      "Conf": "MIAA",
      "Region": 4,
-     "MOV+": -5.31009064275117,
-     "Parcells": 33.2757090076987,
-     "SOR": 0.877147987679374,
+     "MOV+": -5.31007356494751,
+     "Parcells": 33.2757808940707,
+     "SOR": 0.877146513460191,
      "E+": 0.363636363636364,
      "G+": 1,
      "A+": 1,
      "BA": 0,
-     "EAW": -0.245080872340111,
-     "GAW": 2.10473607512391,
-     "AAW": 5.14116363691125,
+     "EAW": -0.24507351207035,
+     "GAW": 2.10474010867005,
+     "AAW": 5.1411594533367,
      "Wins": 9,
      "Losses": 2,
      "DIII W": 9,
@@ -2377,16 +2397,16 @@
      "Prev": "4",
      "Conf": "CCIW",
      "Region": 5,
-     "MOV+": 1.91678327935373,
-     "Parcells": 51.5976845984384,
-     "SOR": 0.0977082617233852,
+     "MOV+": 1.91675197004701,
+     "Parcells": 51.5977406058816,
+     "SOR": 0.0977076385533934,
      "E+": 0.5,
      "G+": 1,
      "A+": 1,
      "BA": 0,
-     "EAW": 1.95298479443026,
-     "GAW": 4.56969664880948,
-     "AAW": 7.67034563901505,
+     "EAW": 1.95298484466955,
+     "GAW": 4.56969303105209,
+     "AAW": 7.67033858038685,
      "Wins": 12,
      "Losses": 0,
      "DIII W": 12,
