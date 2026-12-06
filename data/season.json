@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-05T16:04:00-06:00",
+ "fetched_at": "2026-12-05T21:15:24-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -817,13 +817,13 @@
      "broadcasts": [
       "Fox"
      ],
-     "state": "pre",
-     "status": "12/5 - 8:00 PM EST",
+     "state": "in",
+     "status": "11:48 - 3rd",
      "pf": null,
      "pa": null,
      "result": null,
-     "clock": "0:00",
-     "period": 0,
+     "clock": "11:48",
+     "period": 3,
      "group": "80",
      "live_stats": null,
      "live_feed": null,
@@ -832,8 +832,8 @@
        "provider": "DraftKings",
        "details": "IU -14",
        "over_under": 40.5,
-       "home_ml": -650,
-       "away_ml": 470
+       "home_ml": -675,
+       "away_ml": 490
       },
       "win_prob": {
        "source": "ESPN matchup predictor",
@@ -1715,7 +1715,7 @@
   "wheaton": {
    "record": "12-0",
    "conf_record": null,
-   "standing": "5th in Div II/III",
+   "standing": "4th in Div II/III",
    "games": [
     {
      "id": "401907850",
@@ -2080,6 +2080,39 @@
      "round": "NCAA third round",
      "live_stats": "https://www.ncaa.com/game/6664025",
      "live_feed": null
+    },
+    {
+     "id": "401938638",
+     "week": 15,
+     "date": "2026-12-12T05:00Z",
+     "time_tbd": true,
+     "home": true,
+     "neutral": false,
+     "opponent": {
+      "name": "Linfield Wildcats",
+      "short": "Linfield",
+      "espn_id": "203",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/203.png",
+      "rank": 22,
+      "rank_source": "D3football.com"
+     },
+     "venue": "McCully Stadium",
+     "city": "Wheaton, IL",
+     "broadcasts": [
+      "ESPN+"
+     ],
+     "state": "pre",
+     "status": "TBD",
+     "pf": null,
+     "pa": null,
+     "result": null,
+     "clock": "0:00",
+     "period": 0,
+     "group": "35",
+     "round": "NCAA quarterfinal",
+     "live_stats": "https://www.ncaa.com/game/6664032",
+     "live_feed": null,
+     "odds": null
     }
    ],
    "played": 12,
@@ -2202,7 +2235,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-05T16:04:14-06:00",
+  "fetched": "2026-12-05T21:15:35-06:00",
   "teams": {
    "calvin": {
     "predictive": {
