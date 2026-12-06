@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-05T23:17:49-06:00",
+ "fetched_at": "2026-12-06T08:30:26-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -844,7 +844,7 @@
      "jersey": "10",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4685401.png",
-     "line": "148/241, 2265 YDS, 9.4 YPA, 23 TD, 2 INT"
+     "line": "156/254, 2380 YDS, 9.4 YPA, 25 TD, 2 INT"
     },
     {
      "label": "Rushing",
@@ -853,7 +853,7 @@
      "jersey": "29",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5091725.png",
-     "line": "176 CAR, 924 YDS, 4 TD"
+     "line": "194 CAR, 1012 YDS, 5 TD"
     },
     {
      "label": "Receiving",
@@ -862,7 +862,7 @@
      "jersey": "80",
      "year": "Junior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5146735.png",
-     "line": "64 REC, 1246 YDS, 13 TD"
+     "line": "67 REC, 1293 YDS, 14 TD"
     },
     {
      "label": "Tackles",
@@ -871,7 +871,7 @@
      "jersey": "46",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4819232.png",
-     "line": "88 tackles"
+     "line": "93 tackles"
     },
     {
      "label": "Sacks",
@@ -2071,8 +2071,8 @@
     {
      "id": "401938638",
      "week": 15,
-     "date": "2026-12-12T05:00Z",
-     "time_tbd": true,
+     "date": "2026-12-12T18:00Z",
+     "time_tbd": false,
      "home": true,
      "neutral": false,
      "opponent": {
@@ -2089,7 +2089,7 @@
       "ESPN+"
      ],
      "state": "pre",
-     "status": "TBD",
+     "status": "12/12 - 1:00 PM EST",
      "pf": null,
      "pa": null,
      "result": null,
@@ -2222,7 +2222,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-05T23:18:10-06:00",
+  "fetched": "2026-12-06T08:30:42-06:00",
   "teams": {
    "calvin": {
     "predictive": {
