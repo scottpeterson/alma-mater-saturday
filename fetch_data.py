@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pull everything the site needs except Massey into data/season.json.
 
-Sources, all public and unauthenticated:
+Sources (all public, with no sign-in):
   ESPN team schedule     site.api.espn.com/.../teams/<id>/schedule   (games, scores, TV)
   ESPN team summary      site.api.espn.com/.../teams/<id>            (record, standing)
   ESPN rankings          site.api.espn.com/.../rankings              (AP, Coaches, CFP, AFCA D3)
@@ -91,9 +91,9 @@ def team_games(school):
         rank = opp.get("curatedRank", {}).get("current")
         venue = comp.get("venue", {}) or {}
         addr = venue.get("address", {}) or {}
-        # ESPN keeps a stale venue for some schools. schools.json "home_venue"
-        # replaces it for that school's home games that are not at a neutral
-        # site, on every team's schedule.
+        # ESPN has a stale venue for some schools. For each of that school's
+        # home games away from a neutral site, schools.json "home_venue"
+        # replaces ESPN's venue on every team's schedule.
         host = me if me["homeAway"] == "home" else opp
         home_venue = HOME_VENUES.get(host["team"]["id"])
         if home_venue and not comp.get("neutralSite"):
@@ -135,7 +135,7 @@ def merge_playoffs(school, games):
     """Label Division III playoff games with their round, and add the games ESPN does not list yet.
 
     data/playoffs.json is edited by hand. ESPN adds a playoff game only once both teams
-    are known, so a bye team's game is missing until the first round ends. An entry with
+    are known, so a bye team's game is missing until the playoff first round ends. An entry with
     an opponent becomes a placeholder game until ESPN lists a game for that team on that
     date. ESPN's game then replaces it. After that, the entry only supplies a missing network.
     A game on a round date that still has no network gets the round's network from
@@ -263,8 +263,8 @@ def live_feed(url):
 def attach_live_stats(school, games, previous_games):
     """Add live_stats (the link) and live_feed (the readable feed) to each game.
 
-    If the schedule page cannot be read, returns an error message, and the games keep
-    the values from the previous run.
+    If the schedule page cannot be read, returns an error message. The games then keep
+    the values from the previous fetch_data.py run.
     """
     old = {g["id"]: g for g in previous_games}
     try:
@@ -742,7 +742,7 @@ def sidearm_roster(url):
             continue
         number = re.search(r'sidearm-roster-player-jersey-number">\s*([^<]*?)\s*<', block)
         pos = re.search(r'sidearm-roster-player-position-long-short hide-on-medium">\s*([^<]*?)\s*<', block)
-        if not pos:  # some schools put the abbreviation straight in the bold span
+        if not pos:  # some schools put the abbreviation directly in the bold `<span>`
             pos = re.search(r'sidearm-roster-player-position">\s*<span class="text-bold">\s*([^<]*?)\s*<', block)
         year = re.search(r'sidearm-roster-player-academic-year[^"]*">\s*([^<]*?)\s*<', block)
         img = re.search(r'sidearm-roster-player-image.*?<img[^>]*?(?:data-src|src)="([^"]+)"', block, flags=re.S)

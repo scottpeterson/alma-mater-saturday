@@ -6,7 +6,7 @@
     ],
     "kind": "Cable channel",
     "teams": "Washington, Indiana",
-    "access": "Pay-TV subscription that carries Big Ten Network. That means cable or satellite, or a live-TV streaming service such as YouTube TV, Hulu + Live TV, Sling (Blue), Fubo, or DirecTV Stream. Fox One, Fox's own streaming service, also carries BTN.",
+    "access": "Pay-TV subscription that carries Big Ten Network. Cable, satellite, and live-TV streaming services such as YouTube TV, Hulu + Live TV, Sling (Blue), Fubo, and DirecTV Stream carry it. Fox One, Fox's own streaming service, also carries BTN.",
     "free": false,
     "url": "https://www.bigtennetwork.com/",
     "note": "B1G+ is a separate subscription for events BTN does not televise. It does not carry BTN's football games."
@@ -18,7 +18,7 @@
     ],
     "kind": "Broadcast network",
     "teams": "Washington, Indiana",
-    "access": "Free over the air with an antenna. Also on every pay-TV and live-TV streaming service, and on Fox One.",
+    "access": "FOX is free over the air with an antenna. Every pay-TV service, every live-TV streaming service, and Fox One carry it.",
     "free": true,
     "url": "https://www.foxsports.com/live",
     "note": "FOX games are over the air. FS1 games need a pay-TV or live-TV streaming subscription. Big Noon Saturday is FOX's noon ET window.",
@@ -32,7 +32,7 @@
     "also": [],
     "kind": "Broadcast network",
     "teams": "Washington, Indiana",
-    "access": "Free over the air with an antenna. Streams live on Peacock Premium and on the live-TV streaming services.",
+    "access": "NBC is free over the air with an antenna. It streams live on Peacock Premium and on the live-TV streaming services.",
     "free": true,
     "url": "https://www.nbcsports.com/college-football",
     "note": "Big Ten Saturday Night is NBC's prime-time window. NBC games also stream on Peacock, but Peacock-only games do not air on NBC.",
@@ -58,7 +58,7 @@
     ],
     "kind": "Broadcast network",
     "teams": "Washington, Indiana",
-    "access": "Free over the air with an antenna. Streams live with Paramount+ Premium (the tier that includes your local CBS station) and on the live-TV streaming services.",
+    "access": "CBS is free over the air with an antenna. It streams live with Paramount+ Premium (the tier that includes your local CBS station) and on the live-TV streaming services.",
     "free": true,
     "url": "https://www.cbssports.com/college-football/",
     "note": "CBS has the Big Ten's 3:30 PM ET window on most Saturdays.",
@@ -72,10 +72,10 @@
     "also": [],
     "kind": "Conference stream",
     "teams": "Wheaton (IL)",
-    "access": "Free. No account or subscription. Watch at cciwnetwork.com on desktop or mobile.",
+    "access": "CCIW Network is free and needs no account or subscription. Watch at cciwnetwork.com on desktop or mobile.",
     "free": true,
     "url": "https://cciwnetwork.com/",
-    "note": "Launched in 2025 with Hudl as the platform. Covers CCIW home games, including non-conference home games, and CCIW championships."
+    "note": "CCIW Network went live on Hudl in 2025. It streams CCIW home games, including non-conference home games, and CCIW championships."
   },
   {
     "name": "MIAA Digital Network",
@@ -84,7 +84,7 @@
     ],
     "kind": "Conference stream",
     "teams": "Hope, Calvin",
-    "access": "MIAA Sports Network is the Michigan Intercollegiate Athletic Association's official stream. It runs on Hudl TV at miaasportsnetwork.com and in the MIAA Sports Network app for Apple TV, Roku, Fire TV, Android TV, iOS, and Android. The app and the games are free.",
+    "access": "MIAA Sports Network is the Michigan Intercollegiate Athletic Association's official stream. It runs on Hudl TV at miaasportsnetwork.com. The MIAA Sports Network app runs on Apple TV, Roku, Fire TV, Android TV, iOS, and Android. The app and the games are free.",
     "free": true,
     "url": "https://miaasportsnetwork.com/"
   },
@@ -95,7 +95,7 @@
     ],
     "kind": "School stream",
     "teams": "Calvin, Hope, Wheaton (IL)",
-    "access": "Free. Many Division III schools, including Calvin, stream home games on their own YouTube channel.",
+    "access": "YouTube is free. Many Division III schools, including Calvin, stream home games on their own YouTube channel.",
     "free": true,
     "url": "https://www.youtube.com/",
     "note": "Calvin Broadcast Network is Calvin's student-run broadcast. The game link appears on the school's schedule page a few hours before kickoff."
@@ -110,14 +110,14 @@
     "access": "FloCollege subscription: $24.99 per month or $119.88 per year for 2026-27, with a discount for .edu addresses from partner-conference schools.",
     "free": false,
     "url": "https://www.flocollege.com/",
-    "note": "FloSports holds streaming rights for many Division II and III conferences. A game streams here when the host school's conference is a FloSports partner."
+    "note": "FloSports has streaming rights for many Division II and III conferences. A game streams here when the host school's conference is a FloSports partner."
   },
   {
     "name": "North Coast Network",
     "also": [],
     "kind": "Conference stream",
     "teams": "Hope (one road game)",
-    "access": "Free. The North Coast Athletic Conference's stream, run with BlueFrame, is available on the web and in iOS, Apple TV, Roku, and Fire TV apps.",
+    "access": "The North Coast Athletic Conference runs this free stream with BlueFrame. It is available on the web and in iOS, Apple TV, Roku, and Fire TV apps.",
     "free": true,
     "url": "https://www.northcoastnetwork.com/",
     "note": ""
@@ -129,7 +129,7 @@
     ],
     "kind": "School stream",
     "teams": "Hope (one road game)",
-    "access": "Free. Hanover College's stream, on the web and through the Team1Sports app on Apple TV, Roku, Fire TV, and Android TV.",
+    "access": "Hanover College's free stream is on the web and in the Team1Sports app on Apple TV, Roku, Fire TV, and Android TV.",
     "free": true,
     "url": "https://athletics.hanover.edu/coverage",
     "note": ""
@@ -142,14 +142,14 @@
     "access": "ESPN+ subscription, sold alone or inside the ESPN streaming plans. Watch on the ESPN app or ESPN.com.",
     "free": false,
     "url": "https://www.espn.com/watch/",
-    "note": "The NCAA streams Division III playoff games on ESPN+ from the first round through the national semifinals. ESPN airs the Stagg Bowl."
+    "note": "The NCAA streams each Division III playoff round on ESPN+ through the national semifinals. ESPN airs the Stagg Bowl."
   },
   {
     "name": "ESPN",
     "also": [],
     "kind": "Cable network",
     "teams": "The Division III national championship (Stagg Bowl), if Calvin, Hope, or Wheaton (IL) reaches it",
-    "access": "Pay-TV or live-TV streaming subscription that includes ESPN. Also streams on the ESPN app or ESPN.com when you sign in with that provider.",
+    "access": "Pay-TV or live-TV streaming subscription that includes ESPN. The ESPN app and ESPN.com also stream it when you sign in with that provider.",
     "free": false,
     "url": "https://www.espn.com/watch/",
     "note": "ESPN airs the Stagg Bowl on January 3, 2027."

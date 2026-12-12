@@ -6,11 +6,11 @@ One page for the football teams of the five schools that three brothers attended
 
 ## Page contents
 
-- This week: each team's next game. The game card shows the kickoff time, the TV network or stream, the venue, and a countdown. The Times switch at the top of the page offers Eastern, Central, or the device's time zone. The card links to the school's live stats page and the ESPN game page. While the game is on, the card shows the live score, which team has the ball, down and distance, and the last play.
-- Team cards: record, conference standing, poll positions, and Massey rank inside the division and across all divisions. Also Hansen rank (D3), points for and against, margin, last result, and next game.
+- **This week:** a card for each team's next game, with kickoff time, TV network or stream, venue, and a countdown. The Times switch at the top of the page offers Eastern, Central, or the device's time zone. The card links to the school's live stats page and the ESPN game page. During the game, the card adds the live score, possession, down and distance, and the last play.
+- **Team cards:** record, conference standing, poll positions, and Massey rank inside the division and across all divisions. The cards also list Hansen rank (D3), points for and against, margin, last result, and next game.
 - Rankings and ratings table, a Hansen Ratings table for the D3 teams, and a
   cumulative point-margin chart.
-- Top players: the season leaders. The categories are passing, rushing, receiving,
+- **Top players:** the season leaders. The categories are passing, rushing, receiving,
   tackles, sacks, and interceptions.
 - Full schedules and results, one tab per team plus a combined view.
 
@@ -18,7 +18,7 @@ One page for the football teams of the five schools that three brothers attended
 
 | File | Purpose |
 |------|---------|
-| `schools.json` | The five schools, with ESPN ids, colors, logos, stats page, Hansen name, alumni, conference members, and a home venue for a school whose ESPN venue is wrong (Calvin) |
+| `schools.json` | The five schools. Each entry has ESPN ids, colors, logos, stats page, Hansen name, alumni, and conference members. ESPN's venue for Calvin is wrong, so Calvin's entry also has a home venue |
 | `content/brothers.json` | Who went where, home TV market, time zone |
 | `content/platforms.json` | Every network and stream on the schedules, with access notes and local stations |
 | `fetch_data.py` | Pulls ESPN schedules, records, polls, and leaders, plus the D3football.com Top 25, Hansen Ratings, and school stats pages. Writes `data/season.json` |
@@ -29,7 +29,7 @@ One page for the football teams of the five schools that three brothers attended
 | `pages/montlake.html` | Montlake & Lumen: Seahawks and Huskies kickoffs and streaming services for the Grand Rapids TV market. Edited by hand (see below) |
 | `docs/` | The published site (GitHub Pages), with `CNAME` and `assets/` |
 | `.github/workflows/update.yml` | Scheduled fetch, build, commit |
-| `tools/dispatch_update.sh` | Run by launchd on the Mac every 10 minutes (`com.scottpeterson.alma-mater-saturday-update`). Starts `update.yml` when GitHub's cron has not run it: after 20 minutes from Saturday 15:00 UTC through Sunday 06:59 UTC, otherwise after 23 hours 50 minutes. Log in `logs/dispatch.log` |
+| `tools/dispatch_update.sh` | Starts an `update.yml` run when GitHub's cron skipped one. The Mac runs it every 10 minutes (`com.scottpeterson.alma-mater-saturday-update`). From Saturday 15:00 UTC through Sunday 06:59 UTC, a run is due 20 minutes after the newest run. At other times it is due after 23 hours 50 minutes. The log is `logs/dispatch.log` |
 
 ## Data sources
 
@@ -78,7 +78,7 @@ rating.
 
 ## Division III playoffs (by hand)
 
-ESPN adds a playoff game only after both teams are known. A team with a first-round bye has no game on ESPN until the first round ends. `data/playoffs.json` covers that gap:
+ESPN adds a playoff game only after both teams are known. A team with a first-round bye has no game on ESPN until the playoff first round ends. `data/playoffs.json` covers that gap:
 
 - `rounds` maps each round's Saturday (Eastern date) to its label. Every Division III game on one of those dates shows the label on the game card and in the schedules.
 - `round_broadcasts` maps each round's Saturday to its network. A playoff game that has no network from ESPN or from its `games` entry gets the round's network. ESPN+ carries the first round through the semifinals, and ESPN carries the Stagg Bowl.
@@ -114,7 +114,7 @@ Two sources feed the game card during a game:
   - StatBroadcast (Washington and Indiana) has no readable feed. Those
     games show the link only, and ESPN supplies the `situation`.
 
-  Both feeds allow cross-origin requests. The game card uses a feed only when the feed's game date matches the card. The game card ignores the feed until the feed shows the game in progress. Once the feed marks the game complete, the game card returns to ESPN. Sidearm does not report possession. The game card infers possession from the team that ran the last play, and flips it after a punt, kickoff, or turnover.
+  The Sidearm and Presto feeds allow cross-origin requests. The game card uses a feed only when the feed's game date matches the card. The game card ignores the feed until the feed shows the game in progress. Once the feed reports the game complete, the game card returns to ESPN. Sidearm does not report possession. The game card infers possession from the team that ran the last play, and flips it after a punt, kickoff, or turnover.
 
 At halftime the game card shows which team gets the ball to start the third
 quarter. That is the team that kicked off to start the game. The page finds the opening kicking team once per game from the play list:
@@ -123,7 +123,7 @@ quarter. That is the team that kicked off to start the game. The page finds the 
   kickoff's `start.team` is the kicking team.
 - Sidearm's `game.json?detail=full` adds the full `Plays` list, oldest first.
   The first `Kickoff` play's `Team` is the kicking team.
-- Presto's XML holds every play. The first `type="K"` play in quarter 1
+- Presto's XML has every play. The first `type="K"` play in quarter 1
   has the kicking team in `hasball`.
 
 Each game in `data/season.json` has `live_stats` (the link) and
@@ -152,10 +152,6 @@ game's broadcast announcement.
 
 The Montlake page is public. Keep personal details out of it, such as a ZIP code or
 travel dates.
-
-The Montlake page has a light theme only, by choice. `check_page.py` therefore
-reports the missing dark theme blocks and `color-scheme` meta as errors on that
-page.
 
 ## Running locally
 

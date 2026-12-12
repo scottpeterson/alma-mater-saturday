@@ -144,7 +144,7 @@ def hansen_badge(slug):
 # ---------------------------------------------------------------- sections
 
 def featured_games():
-    """One game per team for This week: in progress, final within 36 hours, or upcoming within 8 days."""
+    """Return each team's games for This week. A game qualifies when it is in progress, ended within 36 hours, or starts within 8 days."""
     rows = []
     for school in ORDERED:
         team = SEASON["teams"].get(school["slug"])
@@ -158,7 +158,7 @@ def featured_games():
                 rows.append((school, g))
             elif g["state"] == "post" and dt >= NOW - timedelta(hours=36):
                 rows.append((school, g))
-    # One card per team: the game in progress, else the final from the last 36 hours, else the next game.
+    # Each team gets one card. A game in progress comes first, then a final from the last 36 hours, then the next game.
     rank = {"in": 0, "post": 1, "pre": 2}
     best = {}
     for school, g in rows:
@@ -283,14 +283,14 @@ def last_and_next(team):
 def season_ended(last):
     """True when a team has no game left and its last game was 7 or more days ago.
 
-    ESPN lists a bowl or playoff game within a day or two of the selections,
-    so a team with no game listed a week after its last one is done."""
+    ESPN lists a bowl or playoff game within a day or two of the selections.
+    A team with no game listed a week after its last game is done for the season."""
     played = datetime.fromisoformat(last["date"].replace("Z", "+00:00"))
     return datetime.now(timezone.utc) - played >= timedelta(days=7)
 
 
 def conference_line(school, team):
-    """ESPN's standing text for Division I. For Division III, a conference record computed from results."""
+    """Return ESPN's standing text for Division I, and a conference record computed from results for Division III."""
     members = school.get("conference_members")
     if not members:
         return team.get("standing") or ""
@@ -326,10 +326,12 @@ def team_card(school):
 
 
 def table_row(cells, tag="td", text_cols=()):
-    """Return one table row. Column 0 is the team (left-aligned, class lead), columns in
-    `text_cols` hold text (left-aligned), and every other column is numeric (class num,
-    right-aligned, header included) so place values line up. A cell is an HTML string,
-    or a (html, extra_class) pair."""
+    """Return one table row.
+
+    Column 0 is the team (left-aligned, class lead). The columns in `text_cols` are
+    text (left-aligned). Every other column is numeric (class num, right-aligned,
+    header included), so place values line up. A cell is an HTML string, or a
+    (html, extra_class) pair."""
     out = []
     for i, c in enumerate(cells):
         html, extra = c if isinstance(c, tuple) else (c, "")
@@ -390,7 +392,8 @@ def hansen_table():
         rows.append(table_row([
             f'<img src="{esc(s["logo"])}" alt=""> {esc(s["name"])}', f'#{p.get("Rank")} (prev #{p.get("Prev")})', fmt_num(p.get("Rating"), 1),
             fmt_num(p.get("AdjO"), 1), fmt_num(p.get("AdjD"), 1), fmt_num(p.get("Elo"), 0), f'#{r.get("Rank")}', f'#{sos.get("Rank")}',
-            f'{fmt_num(sim.get("W"), 1)}-{fmt_num(sim.get("L"), 1)}', f'{fmt_num(sim.get("NPI"), 1)} (#{fmt_num(sim.get("Rank"), 0)})',
+            f'{fmt_num(sim.get("W"), 1)}-{fmt_num(sim.get("L"), 1)}' if sim.get("W") not in (None, "NA", "") else "–",
+            f'{fmt_num(sim.get("NPI"), 1)} (#{fmt_num(sim.get("Rank"), 0)})' if sim.get("NPI") not in (None, "NA", "") else "–",
             pct(sim.get("Playoff")), pct(sim.get("Pool A")), pct(sim.get("Pool C")),
         ]))
     return f'<div class="tablewrap"><table class="ratings"><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>'
@@ -492,7 +495,7 @@ def margin_chart():
 
 GOATCOUNTER = '<script data-goatcounter="https://almamatersaturday.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
 
-# The tab bar sits on two pages with different token names, so every color
+# The tab bar appears on two pages with different token names. Each color
 # names the Alma Mater Saturday token first and the Montlake token second.
 NAV_CSS = r"""
 .sitenav{background:var(--surface2,var(--paper-2,#f2f2f2));box-shadow:var(--shadow,0 1px 2px rgba(0,0,0,.08))}
@@ -612,7 +615,7 @@ document.querySelectorAll('.th').forEach(b=>b.addEventListener('click',()=>{root
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paintTheme);
 paintTheme();
 
-// Kickoff times in the chosen time zone: Eastern, Central, or the device's own.
+// Show kickoff times in the time zone the reader picks (Eastern, Central, or the device's).
 const deviceTz=Intl.DateTimeFormat().resolvedOptions().timeZone||'America/New_York';
 const tzNames={'America/New_York':'Eastern time','America/Chicago':'Central time'};
 let tzChoice=(()=>{try{return localStorage.getItem('ams-tz')}catch(e){return null}})()||'local';
@@ -644,16 +647,16 @@ function tick(){
 }
 tick();setInterval(tick,60000);
 
-// Live scores: ESPN for every game, plus the live stats feed (Sidearm or PrestoSports)
-// for possession, down and distance, and the last play when ESPN has none (Division III).
+// ESPN supplies live scores for every game. For Division III games, ESPN has no possession,
+// down and distance, or last play, so the live stats feed (Sidearm or PrestoSports) supplies them.
 const API='https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard';
 const cards=[...document.querySelectorAll('.game[data-game]')];
 function etParts(iso){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(iso));const g=k=>p.find(x=>x.type===k).value;return {y:g('year'),m:g('month'),d:g('day')};}
 function etDate(iso){const t=etParts(iso);return t.y+t.m.padStart(2,'0')+t.d.padStart(2,'0');}
 function mdy(iso){const t=etParts(iso);return t.m+'/'+t.d+'/'+t.y;}
-// A game with a feed is read until the feed calls it final. A timed game: from 30 minutes before kickoff to 8 hours
-// after, which covers delays and weather holds. A TBA game carries a placeholder time, so it is
-// read all of its scheduled day in Eastern time, through 3 a.m. the next morning.
+// The page reads a game with a feed until the feed reports it final. It reads a timed game from 30 minutes
+// before kickoff to 8 hours after, to cover delays and weather stoppages. A TBA (time to be announced) game
+// has a placeholder time. The page reads it all of its scheduled day in Eastern time, through 3 a.m. the next morning.
 function inWindow(c,now){
   if(c.classList.contains('live'))return true;
   if(c.dataset.tbd)return mdy(new Date(now-3*3600000).toISOString())===mdy(c.dataset.date);
@@ -677,7 +680,7 @@ function showSituation(el,s){
   const box=el.querySelector('.situation');if(!box)return;
   if(!s){box.classList.remove('on');box.textContent='';return;}
   const parts=[];
-  if(s.half)parts.push('<span class="half">'+escHtml(s.half)+' gets the ball to start the second half</span>');
+  if(s.half)parts.push('<span class="half">'+escHtml(s.half)+' gets the ball to start the third quarter</span>');
   if(s.poss&&!s.half){const me=el.querySelector('.who').firstChild.textContent.trim().toLowerCase(),who=s.poss.toLowerCase();const mine=me.startsWith(who)||who.startsWith(me);parts.push('<span class="poss'+(mine?' mine':'')+'">'+escHtml(s.poss)+' ball</span>');}
   const dd=s.half?'':[s.dd,s.spot].filter(Boolean).join(' at ');
   if(dd)parts.push('<span class="dd">'+escHtml(dd)+'</span>');
@@ -692,7 +695,7 @@ function espnSituation(comp,mine,other){
   const poss=s.possession===mine.team.id?mine:s.possession===other.team.id?other:null;
   return {poss:poss?poss.team.shortDisplayName:null,dd:s.shortDownDistanceText||(s.downDistanceText||'').split(' at ')[0],spot:s.possessionText||'',last:s.lastPlay&&s.lastPlay.text||''};
 }
-// The team that gets the ball after halftime is the team that kicked off to start the game. The page looks it up once per game.
+// The team that gets the ball after halftime is the team that kicked off to start the game. The page finds that team once per game.
 const openers=new Map();
 function isHalftime(period,clock){return period===2&&/^0?0:00$/.test(clock);}
 function opener(key,load){if(!openers.has(key))openers.set(key,load().catch(()=>null));return openers.get(key);}
@@ -702,7 +705,7 @@ function espnOpener(eventId){return opener('espn'+eventId,async()=>{
   const j=await r.json();const drives=((j.drives||{}).previous||[]);
   for(const d of drives)for(const p of d.plays||[]){if(/kickoff/i.test((p.type||{}).text||'')&&p.start&&p.start.team)return String(p.start.team.id);}
   return null;});}
-// Sidearm: game.json?detail=full carries the whole play list, oldest first. The first kickoff's Team is the kicking team.
+// Sidearm: game.json?detail=full has the whole play list, oldest first. The first kickoff's Team is the kicking team.
 function sidearmOpener(url){return opener(url,async()=>{
   const r=await fetch(url+'?detail=full',{cache:'no-store'});const j=await r.json();
   const ko=(j.Plays||[]).find(p=>p.Type==='Kickoff');return ko?ko.Team:null;});}
@@ -797,7 +800,7 @@ async function refresh(){
     }catch(e){}
   }
   await Promise.all(halfJobs);
-  // The live stats feed fills in what ESPN leaves out, and it is usually a play or two ahead of ESPN.
+  // The live stats feed supplies what ESPN omits. The feed is usually a play or two ahead of ESPN.
   const pending=cards.filter(c=>c.dataset.feed&&!c.classList.contains('final')&&!shown.has(c)&&inWindow(c,now));
   await Promise.all(pending.map(async c=>{if(await applyFeed(c)){anyLive=true;shown.add(c);}}));
   cards.forEach(c=>{if(!shown.has(c))showSituation(c,null);});
@@ -845,6 +848,7 @@ def main():
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 <title>Alma Mater Saturday</title>
+<meta name="ste-allow" content="ESPN, III, II, IL, FS1, ET, FBS, AP, CFP, RV, SOS, NPI, TBA, BTN, B1G, NBC, CBS, TV8, WWMT, CCIW, MIAA, BYU, UT, UCLA, USC, KY, IN, MI, WA, QB, RB, WR, LB, DL, YDS, YPA, TD, INT, REC, TFL, PBU, AJ, ERADM">
 <meta name="description" content="Washington, Indiana, Calvin, Hope, and Wheaton (IL) football on one page: records, rankings, Massey and Hansen ratings, kickoff times and TV, top players, and live scores.">
 <link rel="icon" href="assets/hope.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -859,8 +863,7 @@ def main():
 
 <h2 id="week">This week</h2>
 <p class="small"><span id="tznote">Kickoff times are in your device's time zone.</span> Use the Eastern, Central, and Device buttons at the top to switch.</p>
-<p class="small">Scores refresh every minute while a game is in progress. During a game, each card shows who has the ball, the down and distance, and the last play. At halftime it shows which team gets the ball to start the second half.</p>
-<p class="small">ESPN supplies those details for Washington and Indiana. For the Division III games, the home team's live stats feed supplies them, so they appear only when the home team publishes one. <span id="livestamp"></span></p>
+<p class="small">Scores refresh every minute while a game is in progress. ESPN supplies possession, down and distance, and the last play for Washington and Indiana. For the Division III games, those details come from the home team's live stats feed and appear only when the home team publishes one. <span id="livestamp"></span></p>
 {this_week()}
 
 <h2 id="teams">Season records</h2>
@@ -872,14 +875,14 @@ def main():
 <p class="small">Polls: AP and Coaches for the Division I teams{f" (week {ap_week})" if ap_week else ""}, D3football.com Top 25 for the Division III teams{f" ({d3.get('label')}, through {d3.get('through')})" if d3.get("label") else ""}. Massey appears twice for each team: rank inside its own division, and rank across all {MASSEY["division_sizes"].get("all")} college teams Massey rates. Massey's ratings run through games of {esc(massey_through)}.</p>
 {ratings_table()}
 
-<h3 class="spaced" id="hansen"><a href="https://hansenratings.com/" target="_blank" rel="noopener">Hansen Ratings</a> (Division III) <a class="sitelink" href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com &rarr;</a></h3>
-<p class="small">Ratings, projections, and simulation results come from <a href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com</a>, which covers Division III only. The table lists predictive rank and rating, adjusted offense and defense, Elo, résumé rank, and schedule strength. It also lists the season simulation's projected record, NCAA Power Index (NPI), and playoff odds. Pool A is the conference automatic bid and Pool C is the at-large bid.</p>
+<h3 class="spaced" id="hansen"><a href="https://hansenratings.com/" target="_blank" rel="noopener">Hansen Ratings</a> (Division III) <a class="sitelink" href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com</a></h3>
+<p class="small">Ratings, projections, and simulation results come from <a href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com</a>, which covers Division III only. Projected NPI is the season simulation's projected NCAA Power Index. Pool A is the conference automatic bid and Pool C is the at-large bid.</p>
 {hansen_table()}
 
 <h2 id="margins">Point margin through the season</h2>
 {margin_chart()}
 
-<h2 id="watch">Where to watch</h2>
+<h2 id="watch">TV and streaming</h2>
 <p class="small" data-ste="quote">Here is every network and stream needed to watch any game by any of these five alma mater teams.</p>
 <p class="small">Subscription prices are the published 2026-27 prices and can change.</p>
 {platforms_section()}
@@ -895,7 +898,7 @@ def main():
 <h2>More Division III numbers</h2>
 <p>Calvin, Hope, and Wheaton play Division III. Scott also runs <a href="https://thed3statlab.com/" target="_blank" rel="noopener">The D3 Stat Lab</a>. It publishes NPI rankings, season simulations with tournament odds, composite ratings, and conference rankings for Division III women's basketball.</p>
 </section>
-<footer>Built {esc(built)} Central. Schedules, scores, records, TV listings, and Division I player statistics from <a href="https://www.espn.com/college-football/" target="_blank" rel="noopener">ESPN</a>, fetched {esc(fetched)} Central. Division III player statistics from the schools' official statistics pages. Polls from ESPN (AP, AFCA Coaches, AFCA Division III) and <a href="https://d3football.com/top25/index" target="_blank" rel="noopener">D3football.com</a>. Ratings from <a href="https://masseyratings.com/cf/ratings" target="_blank" rel="noopener">Massey Ratings</a> (through {esc(massey_through)}, updated each week) and <a href="https://hansenratings.com/" target="_blank" rel="noopener">Hansen Ratings</a> (fetched {esc(hansen_fetched[:16].replace("T", " "))}).<br>This page is not affiliated with any of the schools, their conferences, or the NCAA. Logos belong to their schools.</footer>
+<footer>Built {esc(built)} Central. Schedules, scores, records, TV listings, and Division I player statistics from <a href="https://www.espn.com/college-football/" target="_blank" rel="noopener">ESPN</a>, fetched {esc(fetched)} Central. Division III player statistics from the schools' official statistics pages. Polls from ESPN (the AP poll, and the American Football Coaches Association Coaches and Division III polls) and <a href="https://d3football.com/top25/index" target="_blank" rel="noopener">D3football.com</a>. Ratings from <a href="https://masseyratings.com/cf/ratings" target="_blank" rel="noopener">Massey Ratings</a> (through {esc(massey_through)}, updated each week) and <a href="https://hansenratings.com/" target="_blank" rel="noopener">Hansen Ratings</a> (fetched {esc(hansen_fetched[:16].replace("T", " "))}).<br>Alma Mater Saturday is not affiliated with any of the schools, their conferences, or the NCAA. Logos belong to their schools.</footer>
 </main>
 <script>{JS}</script>
 </body></html>

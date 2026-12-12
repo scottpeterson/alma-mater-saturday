@@ -1,13 +1,14 @@
 #!/bin/bash
-# Start the site's update runs on GitHub Actions from the Mac. launchd runs this every 10 minutes
+# Start the site's update runs on GitHub Actions from the Mac. `launchd` runs this every 10 minutes
 # (com.scottpeterson.alma-mater-saturday-update). GitHub's own cron skips runs on busy days. On Saturday
-# 2026-12-12 none of the Saturday runs started, and Wheaton's quarterfinal result never reached the page.
+# 2026-12-12 none of the Saturday runs started, and the page did not show Wheaton's quarterfinal result.
 # A dispatched run starts within seconds.
 #
-# A run is due in two cases. Inside the workflow's game-day window, Saturday 15:00 UTC through Sunday 06:59 UTC,
-# it is due when the newest run started more than 20 minutes ago. At any other time it is due after
-# 23 hours 50 minutes (the daily cron). The workflow takes one run at a time, so the script skips when a run is
-# already queued or running.
+# The workflow's game-day window is Saturday 15:00 UTC through Sunday 06:59 UTC. Inside it, a run is due
+# when the newest run started more than 20 minutes ago. At any other time, a run is due after
+# 23 hours 50 minutes (the daily cron).
+#
+# The workflow takes one run at a time, so the script skips when a run is already queued or running.
 set -u
 GH=/opt/homebrew/bin/gh
 REPO=scottpeterson/alma-mater-saturday
