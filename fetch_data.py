@@ -70,9 +70,16 @@ def score_of(competitor):
 # ---------------------------------------------------------------- ESPN games
 
 def team_games(school):
-    sched = get(f"{ESPN}/teams/{school['espn_id']}/schedule")
+    # ESPN returns only the regular season unless asked for seasontype=3.
+    # Division I bowl and playoff games are in seasontype 3. Division III
+    # playoff games are in the regular season list.
+    events = {}
+    for season_type in (2, 3):
+        sched = get(f"{ESPN}/teams/{school['espn_id']}/schedule?seasontype={season_type}")
+        for event in sched.get("events", []):
+            events.setdefault(event["id"], event)
     games = []
-    for event in sched.get("events", []):
+    for event in events.values():
         comp = event["competitions"][0]
         me = next(c for c in comp["competitors"] if c["team"]["id"] == school["espn_id"])
         opp = next(c for c in comp["competitors"] if c["team"]["id"] != school["espn_id"])

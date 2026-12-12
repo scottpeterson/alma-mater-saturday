@@ -274,7 +274,19 @@ def last_and_next(team):
         parts.append(f'<dt>Last</dt><dd>{result_text(last)} {opponent_label(last)}</dd>')
     if nxt:
         parts.append(f'<dt>Next</dt><dd>{opponent_label(nxt)}, {time_tag(nxt)}</dd>')
+    elif last and season_ended(last):
+        ended = datetime.fromisoformat(last["date"].replace("Z", "+00:00")).astimezone(EASTERN)
+        parts.append(f'<dt>Season</dt><dd>Ended {ended:%a, %b} {ended.day}</dd>')
     return "".join(parts)
+
+
+def season_ended(last):
+    """True when a team has no game left and its last game was 7 or more days ago.
+
+    ESPN lists a bowl or playoff game within a day or two of the selections,
+    so a team with no game listed a week after its last one is done."""
+    played = datetime.fromisoformat(last["date"].replace("Z", "+00:00"))
+    return datetime.now(timezone.utc) - played >= timedelta(days=7)
 
 
 def conference_line(school, team):
@@ -851,25 +863,25 @@ def main():
 <p class="small">ESPN supplies those details for Washington and Indiana. For the Division III games, the home team's live stats feed supplies them, so they appear only when the home team publishes one. <span id="livestamp"></span></p>
 {this_week()}
 
-<h2 id="teams">The five</h2>
+<h2 id="teams">Season records</h2>
 <div class="teams">
 {"".join(team_card(s) for s in ORDERED)}
 </div>
 
 <h2 id="ratings">Rankings and ratings</h2>
-<p class="small">Sorted by Massey rank across all divisions. Polls: AP and Coaches for the Division I teams{f" (week {ap_week})" if ap_week else ""}, D3football.com Top 25 for the Division III teams{f" ({d3.get('label')}, through {d3.get('through')})" if d3.get("label") else ""}. Massey appears twice for each team: rank inside its own division, and rank across all {MASSEY["division_sizes"].get("all")} college teams Massey rates. Massey's ratings run through games of {esc(massey_through)}.</p>
+<p class="small">Polls: AP and Coaches for the Division I teams{f" (week {ap_week})" if ap_week else ""}, D3football.com Top 25 for the Division III teams{f" ({d3.get('label')}, through {d3.get('through')})" if d3.get("label") else ""}. Massey appears twice for each team: rank inside its own division, and rank across all {MASSEY["division_sizes"].get("all")} college teams Massey rates. Massey's ratings run through games of {esc(massey_through)}.</p>
 {ratings_table()}
 
 <h3 class="spaced" id="hansen"><a href="https://hansenratings.com/" target="_blank" rel="noopener">Hansen Ratings</a> (Division III) <a class="sitelink" href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com &rarr;</a></h3>
-<p class="small">Ratings, projections, and simulation results come from <a href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com</a>, which covers Division III only. The table lists predictive rank and rating, adjusted offense and defense, Elo, résumé rank, and schedule strength. It also lists the season simulation's projected record, NCAA Power Index (NPI), and playoff odds. Pool A is the conference automatic bid and Pool C is the at-large bid. Rows are sorted by predictive rank.</p>
+<p class="small">Ratings, projections, and simulation results come from <a href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com</a>, which covers Division III only. The table lists predictive rank and rating, adjusted offense and defense, Elo, résumé rank, and schedule strength. It also lists the season simulation's projected record, NCAA Power Index (NPI), and playoff odds. Pool A is the conference automatic bid and Pool C is the at-large bid.</p>
 {hansen_table()}
 
 <h2 id="margins">Point margin through the season</h2>
-<p class="small">Each line is points for minus points against, added up game by game.</p>
 {margin_chart()}
 
 <h2 id="watch">Where to watch</h2>
-<p class="small">Every network and stream that appears on one of the five schedules this season, with what you need to watch it. Subscription prices are the published 2026-27 prices and can change.</p>
+<p class="small" data-ste="quote">Here is every network and stream needed to watch any game by any of these five alma mater teams.</p>
+<p class="small">Subscription prices are the published 2026-27 prices and can change.</p>
 {platforms_section()}
 
 <h2 id="players">Top players</h2>

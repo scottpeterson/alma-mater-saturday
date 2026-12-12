@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-11T23:43:59-06:00",
+ "fetched_at": "2026-12-12T15:49:37-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -366,6 +366,49 @@
      "group": "80",
      "live_stats": "https://stats.statbroadcast.com/broadcast/?id=675076&vislive=wash",
      "live_feed": null
+    },
+    {
+     "id": "401874411",
+     "week": 1,
+     "date": "2026-12-23T01:30Z",
+     "time_tbd": false,
+     "home": true,
+     "neutral": true,
+     "opponent": {
+      "name": "Arizona State Sun Devils",
+      "short": "Arizona St",
+      "espn_id": "9",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png",
+      "rank": null
+     },
+     "venue": "Independence Stadium",
+     "city": "Shreveport, LA",
+     "broadcasts": [
+      "ESPN"
+     ],
+     "state": "pre",
+     "status": "12/22 - 8:30 PM EST",
+     "pf": null,
+     "pa": null,
+     "result": null,
+     "clock": "0:00",
+     "period": 0,
+     "group": "80",
+     "live_stats": null,
+     "live_feed": null,
+     "odds": {
+      "line": {
+       "provider": "DraftKings",
+       "details": "WASH -5.5",
+       "over_under": 49.5,
+       "home_ml": -218,
+       "away_ml": 180
+      },
+      "win_prob": {
+       "source": "ESPN matchup predictor",
+       "pct": 62.5
+      }
+     }
     }
    ],
    "played": 12,
@@ -827,6 +870,49 @@
      "group": "80",
      "live_stats": null,
      "live_feed": null
+    },
+    {
+     "id": "401874295",
+     "week": 1,
+     "date": "2026-12-19T01:00Z",
+     "time_tbd": false,
+     "home": false,
+     "neutral": false,
+     "opponent": {
+      "name": "BYU Cougars",
+      "short": "BYU",
+      "espn_id": "252",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
+      "rank": 8
+     },
+     "venue": "LaVell Edwards Stadium",
+     "city": "Provo, UT",
+     "broadcasts": [
+      "ESPN"
+     ],
+     "state": "pre",
+     "status": "12/18 - 8:00 PM EST",
+     "pf": null,
+     "pa": null,
+     "result": null,
+     "clock": "0:00",
+     "period": 0,
+     "group": "80",
+     "live_stats": null,
+     "live_feed": null,
+     "odds": {
+      "line": {
+       "provider": "DraftKings",
+       "details": "BYU -1.5",
+       "over_under": 43.5,
+       "home_ml": -125,
+       "away_ml": 105
+      },
+      "win_prob": {
+       "source": "ESPN matchup predictor",
+       "pct": 48.4
+      }
+     }
     }
    ],
    "played": 13,
@@ -896,7 +982,7 @@
   "calvin": {
    "record": "10-1",
    "conf_record": null,
-   "standing": "13th in Div II/III",
+   "standing": "12th in Div II/III",
    "games": [
     {
      "id": "401908738",
@@ -1700,7 +1786,7 @@
    ]
   },
   "wheaton": {
-   "record": "12-0",
+   "record": "13-0",
    "conf_record": null,
    "standing": "4th in Div II/III",
    "games": [
@@ -2088,36 +2174,57 @@
      "broadcasts": [
       "ESPN+"
      ],
+     "state": "post",
+     "status": "Final",
+     "pf": 41,
+     "pa": 7,
+     "result": "W",
+     "clock": "0:00",
+     "period": 4,
+     "group": "35",
+     "round": "NCAA quarterfinal",
+     "live_stats": "https://www.ncaa.com/game/6664032",
+     "live_feed": null
+    },
+    {
+     "id": "401942196",
+     "week": 1,
+     "date": "2026-12-19T05:00Z",
+     "time_tbd": true,
+     "home": false,
+     "neutral": false,
+     "opponent": {
+      "name": "Wisconsin Whitewater Warhawks",
+      "short": "UW-Whitewater",
+      "espn_id": "2745",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2745.png",
+      "rank": 5,
+      "rank_source": "D3football.com"
+     },
+     "venue": "Perkins Stadium",
+     "city": "Whitewater, WI",
+     "broadcasts": [
+      "ESPN+"
+     ],
      "state": "pre",
-     "status": "12/12 - 1:00 PM EST",
+     "status": "TBD",
      "pf": null,
      "pa": null,
      "result": null,
      "clock": "0:00",
      "period": 0,
      "group": "35",
-     "round": "NCAA quarterfinal",
-     "live_stats": "https://www.ncaa.com/game/6664032",
+     "round": "NCAA semifinal",
+     "live_stats": null,
      "live_feed": null,
-     "odds": {
-      "win_prob": {
-       "source": "Hansen Ratings",
-       "pct": 56.5
-      },
-      "projection": {
-       "source": "Hansen Ratings",
-       "mine": 29,
-       "opp": 26,
-       "total": 54.8
-      }
-     }
+     "odds": null
     }
    ],
-   "played": 12,
-   "pf": 466,
-   "pa": 102,
-   "diff": 364,
-   "wins": 12,
+   "played": 13,
+   "pf": 507,
+   "pa": 109,
+   "diff": 398,
+   "wins": 13,
    "losses": 0,
    "ties": 0,
    "players": [
@@ -2125,7 +2232,7 @@
      "label": "Passing",
      "name": "Mark Forcucci",
      "jersey": "5",
-     "line": "191/296, 2387 yds, 8.1 YPA, 25 TD, 7 INT, 155.41 rating",
+     "line": "219/329, 2692 yds, 8.2 YPA, 29 TD, 7 INT, 160.13 rating",
      "position": "QB",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Forcucci_Mark.jpg?width=200&quality=90"
@@ -2143,7 +2250,7 @@
      "label": "Receiving",
      "name": "Seth Kortenhoeven",
      "jersey": "4",
-     "line": "62 rec, 919 yds, 11 TD, 14.82 avg",
+     "line": "70 rec, 1010 yds, 11 TD, 14.43 avg",
      "position": "WR",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Kortenhoeven_Seth.jpg?width=200&quality=90"
@@ -2152,7 +2259,7 @@
      "label": "Tackles",
      "name": "Zeke Harris",
      "jersey": "8",
-     "line": "123.0 tackles, 17.5 TFL, 3.5 sacks",
+     "line": "128.0 tackles, 18.5 TFL, 4.0 sacks",
      "position": "LB",
      "year": "Junior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Harris_Zeke.jpg?width=200&quality=90"
@@ -2161,19 +2268,19 @@
      "label": "Sacks",
      "name": "Rex Kroger",
      "jersey": "2",
-     "line": "7.5 sacks, 15.5 TFL, 60.0 tackles",
+     "line": "7.5 sacks, 16.0 TFL, 63.0 tackles",
      "position": "DL",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Kroger_Rex.jpg?width=200&quality=90"
     },
     {
      "label": "Interceptions",
-     "name": "David Harvin II",
-     "jersey": "13",
-     "line": "4 INT, 8 PBU, 33.0 tackles",
+     "name": "Brett Dieter",
+     "jersey": "5",
+     "line": "4 INT, 6 PBU, 70.0 tackles",
      "position": "DB",
      "year": "Junior",
-     "headshot": "https://athletics.wheaton.edu/images/2025/8/16/HarvinDavid_WyvBL.jpg?width=200&quality=90"
+     "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Dieter_Brett.jpg?width=200&quality=90"
     }
    ]
   }
@@ -2242,7 +2349,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-11T23:44:17-06:00",
+  "fetched": "2026-12-12T15:50:05-06:00",
   "teams": {
    "calvin": {
     "predictive": {
