@@ -29,6 +29,7 @@ One page for the football teams of the five schools that three brothers attended
 | `pages/montlake.html` | Montlake & Lumen: Seahawks and Huskies kickoffs and streaming services for the Grand Rapids TV market. Edited by hand (see below) |
 | `docs/` | The published site (GitHub Pages), with `CNAME` and `assets/` |
 | `.github/workflows/update.yml` | Scheduled fetch, build, commit |
+| `tools/dispatch_update.sh` | Run by launchd on the Mac every 10 minutes (`com.scottpeterson.alma-mater-saturday-update`). Starts `update.yml` when GitHub's cron has not run it: after 20 minutes from Saturday 15:00 UTC through Sunday 06:59 UTC, otherwise after 23 hours 50 minutes. Log in `logs/dispatch.log` |
 
 ## Data sources
 
@@ -95,6 +96,8 @@ D3 playoff games have no betting line. The Win odds row appears when Hansen Rati
 
 While any of the five games is within 30 minutes of kickoff or in progress, the browser polls once a minute. Scores do not wait for a rebuild. The scheduled workflow refreshes records, polls, and ratings every 20 minutes on Saturdays and
 once a day otherwise (12:07 UTC).
+
+GitHub starts scheduled runs late and skips some. On 2026-12-12 it started none of the Saturday runs. The Mac dispatcher (`tools/dispatch_update.sh`) starts a run when one is due, but only while the Mac is awake.
 
 Two sources feed the game card during a game:
 
