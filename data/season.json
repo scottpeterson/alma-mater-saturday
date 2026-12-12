@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-12T16:14:15-06:00",
+ "fetched_at": "2026-12-12T16:34:26-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -2215,7 +2215,7 @@
      "period": 0,
      "group": "35",
      "round": "NCAA semifinal",
-     "live_stats": null,
+     "live_stats": "https://www.ncaa.com/game/6664035",
      "live_feed": null,
      "odds": null
     }
@@ -2349,7 +2349,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-12T16:14:31-06:00",
+  "fetched": "2026-12-12T16:34:44-06:00",
   "teams": {
    "calvin": {
     "predictive": {
