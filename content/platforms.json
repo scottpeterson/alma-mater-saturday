@@ -86,8 +86,7 @@
     "teams": "Hope, Calvin",
     "access": "MIAA Sports Network is the Michigan Intercollegiate Athletic Association's official stream. It runs on Hudl TV at miaasportsnetwork.com and in the MIAA Sports Network app for Apple TV, Roku, Fire TV, Android TV, iOS, and Android. The app and the games are free.",
     "free": true,
-    "url": "https://miaasportsnetwork.com/",
-    "note": "The Michigan MIAA is a Division III conference. The Mid-America Intercollegiate Athletics Association (Division II) runs a different MIAA Network, which charges $15 per broadcast or $140 per year."
+    "url": "https://miaasportsnetwork.com/"
   },
   {
     "name": "YouTube",

@@ -885,7 +885,6 @@ def main():
 {platforms_section()}
 
 <h2 id="players">Top players</h2>
-<p class="small">Season leaders in passing, rushing, receiving, tackles, sacks, and interceptions. Division I numbers come from ESPN. Division III numbers come from each school's official statistics page.</p>
 {players_section()}
 
 <h2 id="schedules">Schedules and results</h2>
