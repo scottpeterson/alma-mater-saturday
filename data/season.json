@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T00:06:15-06:00",
+ "fetched_at": "2026-12-13T00:26:23-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -398,7 +398,7 @@
      "live_feed": null,
      "odds": {
       "line": {
-       "provider": "DraftKings",
+       "provider": "Draft Kings",
        "details": "WASH -5.5",
        "over_under": 49.5,
        "home_ml": -218,
@@ -902,7 +902,7 @@
      "live_feed": null,
      "odds": {
       "line": {
-       "provider": "DraftKings",
+       "provider": "Draft Kings",
        "details": "BYU -1.5",
        "over_under": 43.5,
        "home_ml": -125,
@@ -2349,7 +2349,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-13T00:06:26-06:00",
+  "fetched": "2026-12-13T00:26:40-06:00",
   "teams": {
    "calvin": {
     "predictive": {
