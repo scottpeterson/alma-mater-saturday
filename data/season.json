@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-12T17:54:41-06:00",
+ "fetched_at": "2026-12-12T18:14:45-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -398,7 +398,7 @@
      "live_feed": null,
      "odds": {
       "line": {
-       "provider": "Draft Kings",
+       "provider": "DraftKings",
        "details": "WASH -5.5",
        "over_under": 49.5,
        "home_ml": -218,
@@ -902,7 +902,7 @@
      "live_feed": null,
      "odds": {
       "line": {
-       "provider": "Draft Kings",
+       "provider": "DraftKings",
        "details": "BYU -1.5",
        "over_under": 43.5,
        "home_ml": -125,
@@ -1788,7 +1788,7 @@
   "wheaton": {
    "record": "13-0",
    "conf_record": null,
-   "standing": "4th in Div II/III",
+   "standing": "3rd in Div II/III",
    "games": [
     {
      "id": "401907850",
@@ -2349,7 +2349,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-12T17:54:55-06:00",
+  "fetched": "2026-12-12T18:14:56-06:00",
   "teams": {
    "calvin": {
     "predictive": {
