@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T05:10:15-06:00",
+ "fetched_at": "2026-12-13T21:41:08-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -399,10 +399,10 @@
      "odds": {
       "line": {
        "provider": "DraftKings",
-       "details": "WASH -5.5",
+       "details": "WASH -6",
        "over_under": 49.5,
-       "home_ml": -218,
-       "away_ml": 180
+       "home_ml": -230,
+       "away_ml": 190
       },
       "win_prob": {
        "source": "ESPN matchup predictor",
@@ -2189,8 +2189,8 @@
     {
      "id": "401942196",
      "week": 1,
-     "date": "2026-12-19T05:00Z",
-     "time_tbd": true,
+     "date": "2026-12-19T20:00Z",
+     "time_tbd": false,
      "home": false,
      "neutral": false,
      "opponent": {
@@ -2207,7 +2207,7 @@
       "ESPN+"
      ],
      "state": "pre",
-     "status": "TBD",
+     "status": "12/19 - 3:00 PM EST",
      "pf": null,
      "pa": null,
      "result": null,
@@ -2217,7 +2217,18 @@
      "round": "NCAA semifinal",
      "live_stats": "https://www.ncaa.com/game/6664035",
      "live_feed": null,
-     "odds": null
+     "odds": {
+      "win_prob": {
+       "source": "Hansen Ratings",
+       "pct": 32.1
+      },
+      "projection": {
+       "source": "Hansen Ratings",
+       "mine": 21,
+       "opp": 28,
+       "total": 49.4
+      }
+     }
     }
    ],
    "played": 13,
@@ -2349,16 +2360,16 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-13T05:10:29-06:00",
+  "fetched": "2026-12-13T21:41:21-06:00",
   "teams": {
    "calvin": {
     "predictive": {
-     "Week": "Round 2",
-     "Rank": 26,
-     "Prev": "24",
+     "Week": "Round 3",
+     "Rank": 25,
+     "Prev": "26",
      "Conf": "MIAA",
      "Region": 4,
-     "Rating": 30.1233413506881,
+     "Rating": 29.7761088897281,
      "AdjEff": 29.6885371801024,
      "AdjO": 46.6490972866043,
      "AdjD": 16.9605601065019,
@@ -2367,21 +2378,21 @@
      "Elo+": 2023.21068000996
     },
     "resume": {
-     "Week": "Round 3",
+     "Week": "Round 4",
      "Rank": 15,
-     "Prev": "17",
+     "Prev": "15",
      "Conf": "MIAA",
      "Region": 4,
-     "MOV+": -6.19885334991473,
-     "Parcells": 39.0414255364134,
-     "SOR": 0.701644881968811,
+     "MOV+": -6.11889687627256,
+     "Parcells": 39.0442285651128,
+     "SOR": 0.69956275226608,
      "E+": 0.363636363636364,
-     "G+": 0.909090909090909,
+     "G+": 1,
      "A+": 1,
      "BA": 0,
-     "EAW": 0.28720081515597,
-     "GAW": 2.37653244271323,
-     "AAW": 4.94770537810289,
+     "EAW": 0.287515113510727,
+     "GAW": 2.37792679701482,
+     "AAW": 4.95276464429072,
      "Wins": 10,
      "Losses": 1,
      "DIII W": 10,
@@ -2390,16 +2401,16 @@
      "Conf L": 0
     },
     "sos": {
-     "Week": "Round 2",
+     "Week": "Round 3",
      "Rank": 118,
      "Conf": "MIAA",
      "Region": 4,
-     "To-Date SOS": 0.539400336647516,
-     "To-Date SOS+": 0.163850502066768,
-     "To-Date NCSOS": 0.426401197950445,
-     "SOS": 0.539400336647516,
-     "SOS+": 0.163850502066768,
-     "NCSOS": 0.426401197950445,
+     "To-Date SOS": 0.539401379130547,
+     "To-Date SOS+": 0.16723675575513,
+     "To-Date NCSOS": 0.426394672732258,
+     "SOS": 0.539401379130547,
+     "SOS+": 0.16723675575513,
+     "NCSOS": 0.426394672732258,
      "Future SOS": "NA",
      "Future SOS+": "NA",
      "Future NCSOS": "NA"
@@ -2419,12 +2430,12 @@
    },
    "hope": {
     "predictive": {
-     "Week": "Round 2",
-     "Rank": 18,
-     "Prev": "17",
+     "Week": "Round 3",
+     "Rank": 17,
+     "Prev": "18",
      "Conf": "MIAA",
      "Region": 4,
-     "Rating": 34.4215511228726,
+     "Rating": 34.0743186619126,
      "AdjEff": 34.0702594366671,
      "AdjO": 40.8817806758612,
      "AdjD": 6.8115212391941,
@@ -2433,21 +2444,21 @@
      "Elo+": 2070.9070966579
     },
     "resume": {
-     "Week": "Round 3",
-     "Rank": 21,
-     "Prev": "22",
+     "Week": "Round 4",
+     "Rank": 22,
+     "Prev": "21",
      "Conf": "MIAA",
      "Region": 4,
-     "MOV+": -5.31007356494751,
-     "Parcells": 33.2757808940707,
-     "SOR": 0.877146513460191,
-     "E+": 0.363636363636364,
+     "MOV+": -5.9062510360134,
+     "Parcells": 32.4112836368467,
+     "SOR": 0.892664130203161,
+     "E+": 0.272727272727273,
      "G+": 1,
      "A+": 1,
      "BA": 0,
-     "EAW": -0.24507351207035,
-     "GAW": 2.10474010867005,
-     "AAW": 5.1411594533367,
+     "EAW": -0.364006490765577,
+     "GAW": 2.08037947146365,
+     "AAW": 5.13576719980047,
      "Wins": 9,
      "Losses": 2,
      "DIII W": 9,
@@ -2456,16 +2467,16 @@
      "Conf L": 1
     },
     "sos": {
-     "Week": "Round 2",
+     "Week": "Round 3",
      "Rank": 21,
      "Conf": "MIAA",
      "Region": 4,
-     "To-Date SOS": 0.697929761919649,
-     "To-Date SOS+": 0.232279525965891,
-     "To-Date NCSOS": 0.823916913435723,
-     "SOS": 0.697929761919649,
-     "SOS+": 0.232279525965891,
-     "NCSOS": 0.823916913435723,
+     "To-Date SOS": 0.697935583002351,
+     "To-Date SOS+": 0.236891400732826,
+     "To-Date NCSOS": 0.823914421993555,
+     "SOS": 0.697935583002351,
+     "SOS+": 0.236891400732826,
+     "NCSOS": 0.823914421993555,
      "Future SOS": "NA",
      "Future SOS+": "NA",
      "Future NCSOS": "NA"
@@ -2485,56 +2496,56 @@
    },
    "wheaton": {
     "predictive": {
-     "Week": "Round 2",
-     "Rank": 8,
+     "Week": "Round 3",
+     "Rank": 5,
      "Prev": "8",
      "Conf": "CCIW",
      "Region": 5,
-     "Rating": 41.4419125184908,
-     "AdjEff": 40.0393844315004,
-     "AdjO": 45.2855808828157,
-     "AdjD": 5.24619645131536,
-     "AdjHFA": 0.882571689737309,
-     "Elo": 2617.39864385848,
-     "Elo+": 2528.25831947311
+     "Rating": 43.0431886999491,
+     "AdjEff": 42.0882444437268,
+     "AdjO": 46.0564851281456,
+     "AdjD": 3.96824068441875,
+     "AdjHFA": 0.912763890006971,
+     "Elo": 2628.20098634948,
+     "Elo+": 2553.92714779566
     },
     "resume": {
-     "Week": "Round 3",
-     "Rank": 4,
+     "Week": "Round 4",
+     "Rank": 3,
      "Prev": "4",
      "Conf": "CCIW",
      "Region": 5,
-     "MOV+": 1.91675197004701,
-     "Parcells": 51.5977406058816,
-     "SOR": 0.0977076385533934,
-     "E+": 0.5,
+     "MOV+": 4.35584183826537,
+     "Parcells": 53.6878986490443,
+     "SOR": 0.0541356084618863,
+     "E+": 0.538461538461538,
      "G+": 1,
      "A+": 1,
      "BA": 0,
-     "EAW": 1.95298484466955,
-     "GAW": 4.56969303105209,
-     "AAW": 7.67033858038685,
-     "Wins": 12,
+     "EAW": 2.44741898663873,
+     "GAW": 5.45782502007751,
+     "AAW": 8.68788835219908,
+     "Wins": 13,
      "Losses": 0,
-     "DIII W": 12,
+     "DIII W": 13,
      "DIII L": 0,
      "Conf W": 8,
      "Conf L": 0
     },
     "sos": {
-     "Week": "Round 2",
-     "Rank": 68,
+     "Week": "Round 3",
+     "Rank": 47,
      "Conf": "CCIW",
      "Region": 5,
-     "To-Date SOS": 0.593159396541332,
-     "To-Date SOS+": 0.210051491877526,
-     "To-Date NCSOS": 0.737395778318593,
-     "SOS": 0.625148814059815,
-     "SOS+": 0.236830075731333,
-     "NCSOS": 0.797304935429726,
-     "Future SOS": 0.977032406763124,
-     "Future SOS+": 0.531394498123205,
-     "Future NCSOS": 0.977032406763124
+     "To-Date SOS": 0.625083821875536,
+     "To-Date SOS+": 0.240289628914086,
+     "To-Date NCSOS": 0.79709199627912,
+     "SOS": 0.653723520137469,
+     "SOS+": 0.28459190478637,
+     "NCSOS": 0.837153576879431,
+     "Future SOS": 0.997399899280673,
+     "Future SOS+": 0.816219215253774,
+     "Future NCSOS": 0.997399899280673
     },
     "simulation": {
      "Rating": 43.0431886999491,
@@ -2550,12 +2561,12 @@
     }
    }
   },
-  "predictive_count": 3660,
+  "predictive_count": 3904,
   "resume_count": 244,
-  "sos_count": 3660,
+  "sos_count": 3904,
   "simulation_count": 40
  },
  "errors": [],
  "stale": {},
- "hansen_week": "/projections/2026/round-4/"
+ "hansen_week": "/projections/2026/round-5/"
 }
