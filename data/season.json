@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T21:41:08-06:00",
+ "fetched_at": "2026-12-14T21:38:29-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -888,7 +888,8 @@
      "venue": "LaVell Edwards Stadium",
      "city": "Provo, UT",
      "broadcasts": [
-      "ESPN"
+      "ESPN",
+      "ERADM"
      ],
      "state": "pre",
      "status": "12/18 - 8:00 PM EST",
@@ -904,9 +905,9 @@
       "line": {
        "provider": "DraftKings",
        "details": "BYU -1.5",
-       "over_under": 43.5,
-       "home_ml": -125,
-       "away_ml": 105
+       "over_under": 44.5,
+       "home_ml": -112,
+       "away_ml": -108
       },
       "win_prob": {
        "source": "ESPN matchup predictor",
@@ -2360,7 +2361,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-13T21:41:21-06:00",
+  "fetched": "2026-12-14T21:38:46-06:00",
   "teams": {
    "calvin": {
     "predictive": {
