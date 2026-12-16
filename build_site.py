@@ -466,7 +466,7 @@ def margin_chart():
             lo, hi = min(lo, cum), max(hi, cum)
         max_games = max(max_games, len(pts) - 1)
         series.append((s, pts))
-    W, H, PL, PR, PT, PB = 720, 300, 44, 16, 16, 34
+    W, H, PL, PR, PT, PB = 720, 312, 44, 16, 16, 46
     span = (hi - lo) or 1
     def x(i):
         return PL + (W - PL - PR) * i / max(max_games, 1)
@@ -479,8 +479,8 @@ def margin_chart():
         parts.append(f'<line x1="{PL}" x2="{W-PR}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="grid{" zero" if v == 0 else ""}"/><text x="{PL-6}" y="{y(v)+4:.1f}" class="lab" text-anchor="end">{signed(int(v))}</text>')
         v += step
     for i in range(0, max_games + 1):
-        parts.append(f'<text x="{x(i):.1f}" y="{H-12}" class="lab" text-anchor="middle">{i if i else ""}</text>')
-    parts.append(f'<text x="{(PL+W-PR)/2:.1f}" y="{H-1}" class="lab" text-anchor="middle">Games played</text>')
+        parts.append(f'<text x="{x(i):.1f}" y="{H-26}" class="lab" text-anchor="middle">{i if i else ""}</text>')
+    parts.append(f'<text x="{(PL+W-PR)/2:.1f}" y="{H-3}" class="lab" text-anchor="middle">Games played</text>')
     for s, pts in series:
         d = " ".join(f'{"M" if i == 0 else "L"}{x(i):.1f},{y(v):.1f}' for i, v in pts)
         parts.append(f'<path d="{d}" class="line" style="stroke:var(--c-{s["slug"]})"/>')
