@@ -6,7 +6,7 @@
     ],
     "kind": "Cable channel",
     "teams": "Washington, Indiana",
-    "access": "Pay-TV subscription that carries Big Ten Network. Cable, satellite, and live-TV streaming services such as YouTube TV, Hulu + Live TV, Sling (Blue), Fubo, and DirecTV Stream carry it. Fox One, Fox's own streaming service, also carries BTN.",
+    "access": "You need a pay-TV subscription that carries Big Ten Network. Cable, satellite, and live-TV streaming services such as YouTube TV, Hulu + Live TV, Sling (Blue), Fubo, and DirecTV Stream carry it. Fox One, Fox's own streaming service, also carries BTN.",
     "free": false,
     "url": "https://www.bigtennetwork.com/",
     "note": "B1G+ is a separate subscription for events BTN does not televise. It does not carry BTN's football games."
@@ -46,7 +46,7 @@
     "also": [],
     "kind": "Streaming service",
     "teams": "Washington, Indiana",
-    "access": "Peacock subscription (Premium or Premium Plus). No pay-TV package includes it.",
+    "access": "You need a Peacock Premium or Premium Plus subscription. No pay-TV package includes it.",
     "free": false,
     "url": "https://www.peacocktv.com/sports/college-football",
     "note": "A few Big Ten games each season stream only on Peacock."
@@ -107,7 +107,7 @@
     ],
     "kind": "Streaming service",
     "teams": "Calvin (one road game)",
-    "access": "FloCollege subscription: $24.99 per month or $119.88 per year for 2026-27, with a discount for .edu addresses from partner-conference schools.",
+    "access": "A FloCollege subscription costs $24.99 per month or $119.88 per year for 2026-27. FloSports gives a discount to .edu addresses from partner-conference schools.",
     "free": false,
     "url": "https://www.flocollege.com/",
     "note": "FloSports has streaming rights for many Division II and III conferences. A game streams here when the host school's conference is a FloSports partner."
@@ -139,7 +139,7 @@
     "also": [],
     "kind": "Streaming service",
     "teams": "Calvin, Hope, and Wheaton (IL) in the NCAA Division III playoffs",
-    "access": "ESPN+ subscription, sold alone or inside the ESPN streaming plans. Watch on the ESPN app or ESPN.com.",
+    "access": "You need an ESPN+ subscription. ESPN sells it alone or inside its streaming plans. Watch on the ESPN app or ESPN.com.",
     "free": false,
     "url": "https://www.espn.com/watch/",
     "note": "The NCAA streams each Division III playoff round on ESPN+ through the national semifinals. ESPN airs the Stagg Bowl."
@@ -149,7 +149,7 @@
     "also": [],
     "kind": "Cable network",
     "teams": "The Division III national championship (Stagg Bowl), if Calvin, Hope, or Wheaton (IL) reaches it",
-    "access": "Pay-TV or live-TV streaming subscription that includes ESPN. The ESPN app and ESPN.com also stream it when you sign in with that provider.",
+    "access": "You need a pay-TV or live-TV streaming subscription that includes ESPN. The ESPN app and ESPN.com also stream it when you sign in with that provider.",
     "free": false,
     "url": "https://www.espn.com/watch/",
     "note": "ESPN airs the Stagg Bowl on January 3, 2027."

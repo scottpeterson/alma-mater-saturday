@@ -5,6 +5,7 @@ Also copies pages/montlake.html to docs/montlake/index.html and adds the site
 tab bar and analytics tag to it."""
 import html
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -143,6 +144,17 @@ def hansen_badge(slug):
 
 # ---------------------------------------------------------------- sections
 
+def state_codes():
+    """Return the two-letter state codes in the game cities, such as WI in "Whitewater, WI", for the page's ste-allow list."""
+    codes = set()
+    for team in SEASON["teams"].values():
+        for g in team["games"]:
+            m = re.search(r", ([A-Z]{2})$", g.get("city") or "")
+            if m:
+                codes.add(m.group(1))
+    return "".join(f", {c}" for c in sorted(codes))
+
+
 def featured_games():
     """Return each team's games for This week. A game qualifies when it is in progress, ended within 36 hours, or starts within 8 days."""
     rows = []
@@ -194,7 +206,7 @@ def game_card(school, g):
     return f'''<article class="game {status_class}" data-game="{esc(g["id"])}" data-group="{esc(g["group"])}" data-date="{esc(g["date"])}"{' data-tbd="1"' if g.get("time_tbd") else ""} data-home="{1 if g["home"] else 0}"{feed_attrs} style="--team:var(--c-{school["slug"]})">
 <header><img src="{esc(school["logo"])}" alt=""><div><div class="who">{esc(school["name"])} <span class="muted">{esc(school["mascot"])}</span></div><div class="what">{"vs" if g["home"] or g.get("neutral") else "at"} {rank}{esc(opp["name"])}</div></div>{opp_logo}</header>
 <div class="body">
-<div class="scoreline"><span class="score">{score}</span><span class="status">{status}</span></div>
+<div class="scoreline" aria-live="polite"><span class="score">{score}</span><span class="status">{status}</span></div>
 <div class="situation"></div>
 <dl>
 {round_row}
@@ -431,7 +443,7 @@ def schedule_table(school, team):
 
 
 def schedules():
-    tabs = ['<button class="tab active" data-tab="all">All five</button>'] + [f'<button class="tab" data-tab="{s["slug"]}" style="--team:var(--c-{s["slug"]})">{esc(s["name"])}</button>' for s in ORDERED]
+    tabs = ['<button class="tab active" data-tab="all" data-label="All five">All five</button>'] + [f'<button class="tab" data-tab="{s["slug"]}" data-label="{esc(s["name"])}" style="--team:var(--c-{s["slug"]})">{esc(s["name"])}</button>' for s in ORDERED]
     panes = []
     all_rows = []
     for s in ORDERED:
@@ -452,6 +464,11 @@ def schedules():
 
 
 def margin_chart():
+    """Return the cumulative point-margin chart and its legend.
+
+    The page draws the chart three times, at viewBox widths near the width it
+    shows at (phone, tablet, desktop). CSS shows one. SVG text scales with the
+    viewBox, so one wide chart drew 12px labels at about 6px on a phone."""
     series = []
     max_games = 1
     lo, hi = 0, 0
@@ -466,29 +483,36 @@ def margin_chart():
             lo, hi = min(lo, cum), max(hi, cum)
         max_games = max(max_games, len(pts) - 1)
         series.append((s, pts))
-    W, H, PL, PR, PT, PB = 720, 312, 44, 16, 16, 46
     span = (hi - lo) or 1
-    def x(i):
-        return PL + (W - PL - PR) * i / max(max_games, 1)
-    def y(v):
-        return PT + (H - PT - PB) * (hi - v) / span
-    parts = [f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="Cumulative point margin by game">']
-    step = max(10, round(span / 6 / 10) * 10)
-    v = (lo // step) * step
-    while v <= hi:
-        parts.append(f'<line x1="{PL}" x2="{W-PR}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="grid{" zero" if v == 0 else ""}"/><text x="{PL-6}" y="{y(v)+4:.1f}" class="lab" text-anchor="end">{signed(int(v))}</text>')
-        v += step
-    for i in range(0, max_games + 1):
-        parts.append(f'<text x="{x(i):.1f}" y="{H-26}" class="lab" text-anchor="middle">{i if i else ""}</text>')
-    parts.append(f'<text x="{(PL+W-PR)/2:.1f}" y="{H-3}" class="lab" text-anchor="middle">Games played</text>')
-    for s, pts in series:
-        d = " ".join(f'{"M" if i == 0 else "L"}{x(i):.1f},{y(v):.1f}' for i, v in pts)
-        parts.append(f'<path d="{d}" class="line" style="stroke:var(--c-{s["slug"]})"/>')
-        li, lv = pts[-1]
-        parts.append(f'<circle cx="{x(li):.1f}" cy="{y(lv):.1f}" r="4" style="fill:var(--c-{s["slug"]})"/>')
-    parts.append("</svg>")
-    legend = "".join(f'<span class="lg" style="--team:var(--c-{s["slug"]})"><i></i>{esc(s["name"])} {signed(pts[-1][1])}</span>' for s, pts in series)
-    return "".join(parts) + f'<div class="legend">{legend}</div>'
+
+    def svg(W, H, cls):
+        PL, PR, PT, PB = 44, 16, 16, 46
+        def x(i):
+            return PL + (W - PL - PR) * i / max(max_games, 1)
+        def y(v):
+            return PT + (H - PT - PB) * (hi - v) / span
+        parts = [f'<svg viewBox="0 0 {W} {H}" class="chart {cls}" role="img" aria-label="Cumulative point margin by game">']
+        step = max(10, round(span / 6 / 10) * 10)
+        v = (lo // step) * step
+        while v <= hi:
+            parts.append(f'<line x1="{PL}" x2="{W-PR}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="grid{" zero" if v == 0 else ""}"/><text x="{PL-6}" y="{y(v)+4:.1f}" class="lab" text-anchor="end">{signed(int(v))}</text>')
+            v += step
+        for i in range(0, max_games + 1):
+            parts.append(f'<text x="{x(i):.1f}" y="{H-26}" class="lab" text-anchor="middle">{i if i else ""}</text>')
+        parts.append(f'<text x="{(PL+W-PR)/2:.1f}" y="{H-3}" class="lab" text-anchor="middle">Games played</text>')
+        for s, pts in series:
+            d = " ".join(f'{"M" if i == 0 else "L"}{x(i):.1f},{y(v):.1f}' for i, v in pts)
+            parts.append(f'<path d="{d}" class="line" style="stroke:var(--c-{s["slug"]})"/>')
+            li, lv = pts[-1]
+            parts.append(f'<circle cx="{x(li):.1f}" cy="{y(lv):.1f}" r="4" style="fill:var(--c-{s["slug"]})"/>')
+        parts.append("</svg>")
+        return "".join(parts)
+
+    charts = svg(360, 260, "c-phone") + svg(720, 312, "c-tablet") + svg(1034, 360, "c-desktop")
+    # The legend lists the teams top to bottom, in the order their lines end on the chart.
+    ranked = sorted(series, key=lambda sp: -sp[1][-1][1])
+    legend = "".join(f'<span class="lg" style="--team:var(--c-{s["slug"]})"><i></i>{esc(s["name"])} {signed(pts[-1][1])}</span>' for s, pts in ranked)
+    return charts + f'<div class="legend">{legend}</div>'
 
 
 # ---------------------------------------------------------------- site tabs
@@ -550,27 +574,27 @@ CSS = r"""
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--edge:rgba(255,255,255,.1);--bg:#15181d;--surface:#1d2128;--surface2:#252a32;--line:#363c46;--ink:#e7e9ec;--muted:#a7adb7;--faint:#7d848f;--link:#8ab8e6;--pos:#5fc08a;--neg:#e2807c;--accent:#7fb0ff;--chip:#2e343d;--on-team:#15181d;--on-fill:#15181d;--ctl-line:#737a87;--shadow:0 1px 2px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);
 --c-washington:#b7a0e6;--c-indiana:#ff8a8a;--c-calvin:#f0a3ad;--c-hope:#ffa26b;--c-wheaton:#8fbdf2}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-sans)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--font-sans)}
 code,kbd,samp,pre{font-family:var(--font-mono)}:not(pre)>code{font-size:.875em}
 h1,h2,h3,h4,strong,b,th{font-weight:600}h1,h2{letter-spacing:-.01em}
 a{color:var(--link)}img{max-width:100%}
 main{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
-h1{font-size:var(--fs-h1);line-height:1.1;margin:.1em 0 .1em}h2{font-size:var(--fs-h2);line-height:1.25;margin:2.2em 0 .5em}h3{font-size:var(--fs-h3);margin:1.2em 0 .5em;display:flex;align-items:center;gap:8px}h3 img{height:26px;width:26px;object-fit:contain}
+h1{font-size:var(--fs-h1);line-height:1.1;margin:.1em 0 .1em}h2{font-size:var(--fs-h2);line-height:1.25;margin:2.2em 0 .5em}h3{font-size:var(--fs-h3);line-height:1.2;margin:1.2em 0 .5em;display:flex;flex-wrap:wrap;align-items:center;gap:8px}h3 img{height:26px;width:26px;object-fit:contain}
 .top{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.sub{color:var(--muted);margin:0 0 .4em;max-width:760px}
 .muted{color:var(--muted)}.small{font-size:var(--fs-small);color:var(--muted)}.pos{color:var(--pos)}.neg{color:var(--neg)}
 button{font:inherit;cursor:pointer}
-.controls{display:flex;gap:16px;align-items:flex-start}.ctl{display:flex;flex-direction:column;gap:4px}.seg{display:inline-flex;align-items:stretch;border:1px solid var(--ctl-line);border-radius:999px;overflow:hidden;background:var(--surface)}.seglabel{font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;color:var(--muted);padding-left:2px}.tz,.th{border:0;background:transparent;color:var(--muted);padding:0 14px;height:var(--control-h);font:inherit;font-size:var(--fs-body);cursor:pointer;min-width:44px}.tz+.tz,.th+.th{border-left:1px solid var(--line)}.tz.active,.th.active{background:var(--accent);color:#fff;font-weight:600}.tz.active::before,.th.active::before{content:"\2713\00a0"}:root[data-theme="dark"] .tz.active,:root[data-theme="dark"] .th.active{color:#15181d}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tz.active,:root:not([data-theme="light"]) .th.active{color:#15181d}}@media (max-width:640px){.controls{width:100%;flex-wrap:wrap;gap:10px 16px}}.alum{margin-left:auto;align-self:flex-start;font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;border:1px solid currentColor;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.controls{display:flex;gap:16px;align-items:flex-start}.ctl{display:flex;flex-direction:column;gap:4px}.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:stretch;border:1px solid var(--ctl-line);border-radius:calc(var(--control-h) / 2);overflow:hidden;background:var(--surface)}.seglabel{font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;color:var(--muted);padding-left:2px}.tz,.th{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:transparent;color:var(--muted);padding:0 14px;height:var(--control-h);font:inherit;font-size:var(--fs-body);cursor:pointer;min-width:44px}.tz::after,.th::after{content:"\2713\00a0" attr(data-label);font-weight:600;height:0;visibility:hidden;overflow:hidden}.tz+.tz,.th+.th{border-left:1px solid var(--line)}.tz.active,.th.active{background:var(--accent);color:#fff;font-weight:600}.tz.active span::before,.th.active span::before{content:"\2713\00a0"}:root[data-theme="dark"] .tz.active,:root[data-theme="dark"] .th.active{color:#15181d}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tz.active,:root:not([data-theme="light"]) .th.active{color:#15181d}}@media (max-width:640px){.controls{width:100%;flex-wrap:wrap;gap:10px 16px}}.alum{margin-left:auto;align-self:flex-start;font-size:var(--fs-caption);letter-spacing:.027em;font-weight:600;white-space:nowrap}
 .livepill{display:none;align-items:center;gap:6px;font-size:var(--fs-small);font-weight:600;color:var(--live)}.livepill i{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 1.4s infinite}body.has-live .livepill{display:inline-flex}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.livepill i,.game.live .scoreline .status::before{animation:none}}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.game,.team{background:var(--surface);border:1px solid transparent;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--edge),var(--shadow)}
+.game,.team{background:var(--surface);border:1px solid transparent;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--edge),var(--shadow)}
 .game header,.team header{display:flex;align-items:center;gap:12px;padding:12px 14px}
 .game header{border-bottom:1px solid var(--line)}.game header img,.game header .nologo{width:40px;height:40px;object-fit:contain;flex:none}.game header div{flex:1;min-width:0}
 .who{font-weight:600;line-height:1.2}.what{font-size:var(--fs-small);color:var(--muted)}.team header .what{color:inherit}
-.team header img{width:52px;height:52px;object-fit:contain;flex:none;background:rgba(255,255,255,.92);border-radius:10px;padding:4px}
+.team header img{width:52px;height:52px;object-fit:contain;flex:none;background:rgba(255,255,255,.92);border-radius:6px;padding:4px}
 .body{padding:12px 14px 14px}
-.scoreline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:1.2em;margin-bottom:6px}.score{font-size:var(--fs-h1);font-weight:600;line-height:1}.dash{color:var(--faint);padding:0 .1em}.status{font-weight:600;color:var(--muted)}
+.scoreline:has(.score:empty){display:none}.scoreline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:1.2em;margin-bottom:6px}.score{font-size:var(--fs-h1);font-weight:600;line-height:1}.dash{color:var(--faint);padding:0 .1em}.status{font-weight:600;color:var(--muted)}
 .game.live .status{color:var(--live)}.game.live .scoreline .status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:6px;animation:pulse 1.4s infinite}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0;font-size:var(--fs-body)}dt{color:var(--muted)}dd{margin:0}
 .situation{display:none;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--surface2);font-size:var(--fs-small);line-height:1.35}.situation.on{display:block}.situation .poss{font-weight:600;color:var(--ink)}.situation .poss.mine{color:var(--team)}.situation .poss::before{content:"";display:inline-block;width:10px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}.situation .dd{font-weight:600}.situation .half{font-weight:600}.situation .last{color:var(--muted);margin-top:3px}
@@ -584,17 +608,17 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0;font
 .meta{font-size:var(--fs-small);color:var(--muted);margin:10px 0 0}
 .tablewrap{width:fit-content;max-width:100%;overflow-x:auto;border:1px solid transparent;border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--edge),var(--shadow)}
 table{border-collapse:collapse;width:auto;font-size:var(--fs-body)}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-weight:600;font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted)}th.num,td.num{text-align:right}
-tbody tr:last-child td{border-bottom:0}td.lead img{height:20px;width:20px;object-fit:contain;vertical-align:-4px;margin-right:4px}
+tbody tr:last-child td{border-bottom:0}td.lead img{height:20px;width:20px;max-width:none;object-fit:contain;vertical-align:-4px;margin-right:4px}
 tr.w td.res{color:var(--pos);font-weight:600}tr.l td.res{color:var(--neg);font-weight:600}tr.live td.res{color:var(--live);font-weight:600}td.tv{white-space:normal;min-width:120px}table.sched th,table.sched td{text-align:left}
-.tabs{display:flex;flex-wrap:wrap;gap:var(--control-gap);margin-bottom:10px}.tab{border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 14px;height:var(--control-h);font-size:var(--fs-body)}.tab.active{background:var(--team,var(--ink));color:var(--on-team);border-color:transparent;font-weight:600}
-.teamplayers{margin-bottom:8px}.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:var(--control-gap);margin-bottom:10px}.tab{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 14px;height:var(--control-h);font-size:var(--fs-body)}.tab::after{content:attr(data-label);font-weight:600;height:0;visibility:hidden;overflow:hidden}.tab.active{background:var(--team,var(--ink));color:var(--on-team);border-color:transparent;font-weight:600}
+.teamplayers{margin-bottom:8px}.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15.625rem,100%),1fr));gap:10px}
 .player{display:flex;gap:12px;align-items:center;min-width:0;background:var(--surface);border:1px solid transparent;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px var(--edge),var(--shadow)}.player .label{display:block;font-size:var(--fs-caption);letter-spacing:.027em;color:var(--team);font-weight:600}
 .face{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--surface2);flex:none}.initials{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:var(--fs-body)}
 .player>div{min-width:0}.pname{font-weight:600;line-height:1.2}.psub{font-size:var(--fs-small);color:var(--muted)}.pline{font-size:var(--fs-small);margin-top:2px}
-.chart{width:100%;height:auto;background:var(--surface);border:1px solid transparent;border-radius:12px;padding:6px;box-shadow:0 0 0 1px var(--edge),var(--shadow)}.chart .grid{stroke:var(--line);stroke-width:1}.chart .grid.zero{stroke:var(--faint);stroke-width:1.5}.chart .lab{fill:var(--muted);font-size:12px;letter-spacing:.027em}.chart .line{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.chart{width:100%;height:auto;background:var(--surface);border:1px solid transparent;border-radius:12px;padding:6px;box-shadow:0 0 0 1px var(--edge),var(--shadow)}.chart .grid{stroke:var(--line);stroke-width:1}.chart .grid.zero{stroke:var(--faint);stroke-width:1.5}.chart .lab{fill:var(--muted);font-size:var(--fs-caption);letter-spacing:.027em}.chart .line{fill:none;stroke-width:2.5;stroke-linejoin:round}.chart.c-phone,.chart.c-tablet{display:none}@media (max-width:640px){.chart.c-phone{display:block}.chart.c-desktop{display:none}}@media (min-width:641px) and (max-width:1000px){.chart.c-tablet{display:block}.chart.c-desktop{display:none}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:var(--fs-small)}.lg i{display:inline-block;width:14px;height:4px;background:var(--team);margin-right:6px;vertical-align:middle;border-radius:2px}
 .src{font-size:var(--fs-caption);letter-spacing:.027em;color:var(--muted);margin-left:4px}.chip.free{background:var(--pos);color:var(--on-fill)}.chip.paid{background:var(--chip);color:var(--ink)}
-.platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.platform{background:var(--surface);border:1px solid transparent;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px var(--edge),var(--shadow)}.platform h3{margin:0 0 6px;font-size:var(--fs-h3)}.platform p{margin:.4em 0;font-size:var(--fs-body)}.platform .chips{margin-bottom:6px}
+.platforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.platform{background:var(--surface);border:1px solid transparent;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px var(--edge),var(--shadow)}.platform h3{display:block;margin:0 0 6px;font-size:var(--fs-h3)}.platform p{margin:.4em 0;font-size:var(--fs-body);overflow-wrap:break-word}.platform .chips{margin-bottom:6px}
 .more{margin-top:3em;padding:16px 18px;border:1px solid transparent;border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--edge),var(--shadow)}.more h2{margin:0 0 .4em;font-size:var(--fs-h3)}.more p{margin:0}
 footer{margin-top:28px;font-size:var(--fs-small);color:var(--muted);line-height:1.6}
 @media (max-width:640px){h1{font-size:var(--fs-h2)}.score{font-size:var(--fs-h2)}.big{font-size:var(--fs-h2)}main{padding-top:14px}}
@@ -823,7 +847,7 @@ function cellKey(td){if(!td)return '';const t=td.querySelector('time[datetime]')
 document.querySelectorAll('table').forEach(t=>{
   const head=t.tHead,body=t.tBodies[0];if(!head||!body||body.rows.length<2)return;
   const ths=[...head.rows[head.rows.length-1].cells];
-  ths.forEach((th,i)=>{th.setAttribute('aria-sort','none');th.setAttribute('role','button');th.tabIndex=0;
+  ths.forEach((th,i)=>{th.setAttribute('aria-sort','none');th.tabIndex=0;
     const go=()=>{const dir=th.getAttribute('aria-sort')==='ascending'?'descending':'ascending';ths.forEach(h=>h.setAttribute('aria-sort','none'));th.setAttribute('aria-sort',dir);
       const rows=[...body.rows];rows.sort((a,b)=>{const x=cellKey(a.cells[i]),y=cellKey(b.cells[i]);const r=typeof x==='number'&&typeof y==='number'?x-y:typeof x==='number'?-1:typeof y==='number'?1:String(x).localeCompare(String(y));return dir==='ascending'?r:-r;});
       rows.forEach(r=>body.appendChild(r));};
@@ -841,6 +865,12 @@ def main():
     d3 = SEASON.get("d3football", {})
     massey_through = MASSEY.get("through", "")
     hansen_fetched = SEASON.get("hansen", {}).get("fetched", "")
+    poll_lines = []
+    if ap_week:
+        poll_lines.append(f"The AP and Coaches polls are from week {esc(ap_week)}.")
+    if d3.get("label"):
+        poll_lines.append(f"The D3football.com Top 25 is the {esc(d3['label'])} poll." + (f" It counts games through {esc(d3['through'])}." if d3.get("through") else ""))
+    poll_note = f'<p class="small">{" ".join(poll_lines)}</p>' if poll_lines else ""
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -848,7 +878,7 @@ def main():
 <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 <title>Alma Mater Saturday</title>
-<meta name="ste-allow" content="ESPN, III, II, IL, FS1, ET, FBS, AP, CFP, RV, SOS, NPI, TBA, BTN, B1G, NBC, CBS, TV8, WWMT, CCIW, MIAA, BYU, UT, UCLA, USC, KY, IN, MI, WA, QB, RB, WR, LB, DL, YDS, YPA, TD, INT, REC, TFL, PBU, AJ, ERADM">
+<meta name="ste-allow" content="ESPN, III, II, IL, FS1, ET, FBS, AP, CFP, RV, SOS, NPI, TBA, BTN, B1G, NBC, CBS, TV8, WWMT, CCIW, MIAA, BYU, IU, UT, UCLA, USC, KY, IN, MI, WA, QB, RB, WR, LB, DL, YDS, YPA, TD, INT, REC, TFL, PBU, AJ, ERADM{state_codes()}">
 <meta name="description" content="Washington, Indiana, Calvin, Hope, and Wheaton (IL) football on one page: records, rankings, Massey and Hansen ratings, kickoff times and TV, top players, and live scores.">
 <link rel="icon" href="assets/hope.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -859,10 +889,10 @@ def main():
 <main>
 <div class="top"><div><h1>Alma Mater Saturday</h1>
 <p class="sub">Chris went to Calvin. Scott went to Hope and Washington. Matt went to Wheaton and Indiana. For each school's football team, you get records, rankings, ratings, kickoff times, where to watch, top players, and live scores on game days.</p>
-<span class="livepill"><i></i>Games in progress</span></div><div class="controls"><div class="ctl"><span class="seglabel" id="lbl-times">Times</span><div class="seg" role="group" aria-labelledby="lbl-times"><button type="button" class="tz" data-tz="America/New_York">Eastern</button><button type="button" class="tz" data-tz="America/Chicago">Central</button><button type="button" class="tz" data-tz="local">Device</button></div></div><div class="ctl"><span class="seglabel" id="lbl-theme">Theme</span><div class="seg" role="group" aria-labelledby="lbl-theme"><button type="button" class="th" data-theme="light">Light</button><button type="button" class="th" data-theme="dark">Dark</button></div></div></div></div>
+<span class="livepill"><i></i>Games in progress</span></div><div class="controls"><div class="ctl"><span class="seglabel" id="lbl-times">Times</span><div class="seg" role="group" aria-labelledby="lbl-times"><button type="button" class="tz" data-tz="America/New_York" data-label="Eastern"><span>Eastern</span></button><button type="button" class="tz" data-tz="America/Chicago" data-label="Central"><span>Central</span></button><button type="button" class="tz" data-tz="local" data-label="Device"><span>Device</span></button></div></div><div class="ctl"><span class="seglabel" id="lbl-theme">Theme</span><div class="seg" role="group" aria-labelledby="lbl-theme"><button type="button" class="th" data-theme="light" data-label="Light"><span>Light</span></button><button type="button" class="th" data-theme="dark" data-label="Dark"><span>Dark</span></button></div></div></div></div>
 
 <h2 id="week">This week</h2>
-<p class="small"><span id="tznote">Kickoff times are in your device's time zone.</span> Use the Eastern, Central, and Device buttons at the top to switch.</p>
+<p class="small"><span id="tznote">Kickoff times are in your device's time zone.</span></p>
 <p class="small">Scores refresh every minute while a game is in progress. ESPN supplies possession, down and distance, and the last play for Washington and Indiana. For the Division III games, those details come from the home team's live stats feed and appear only when the home team publishes one. <span id="livestamp"></span></p>
 {this_week()}
 
@@ -872,11 +902,11 @@ def main():
 </div>
 
 <h2 id="ratings">Rankings and ratings</h2>
-<p class="small">Polls: AP and Coaches for the Division I teams{f" (week {ap_week})" if ap_week else ""}, D3football.com Top 25 for the Division III teams{f" ({d3.get('label')}, through {d3.get('through')})" if d3.get("label") else ""}. Massey appears twice for each team: rank inside its own division, and rank across all {MASSEY["division_sizes"].get("all")} college teams Massey rates. Massey's ratings run through games of {esc(massey_through)}.</p>
+{poll_note}
 {ratings_table()}
 
-<h3 class="spaced" id="hansen"><a href="https://hansenratings.com/" target="_blank" rel="noopener">Hansen Ratings</a> (Division III) <a class="sitelink" href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com</a></h3>
-<p class="small">Ratings, projections, and simulation results come from <a href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com</a>, which covers Division III only. Projected NPI is the season simulation's projected NCAA Power Index. Pool A is the conference automatic bid and Pool C is the at-large bid.</p>
+<h3 class="spaced" id="hansen"><span><a href="https://hansenratings.com/" target="_blank" rel="noopener">Hansen Ratings</a> (Division III)</span> <a class="sitelink" href="https://hansenratings.com/" target="_blank" rel="noopener">hansenratings.com</a></h3>
+<p class="small">Projected NPI is the season simulation's projected NCAA Power Index. Pool A is the conference automatic bid and Pool C is the at-large bid.</p>
 {hansen_table()}
 
 <h2 id="margins">Point margin through the season</h2>

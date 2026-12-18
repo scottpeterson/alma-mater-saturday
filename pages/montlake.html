@@ -89,7 +89,7 @@
   body{
     background:var(--paper);
     color:var(--ink);
-    font:400 16px/1.5 var(--font-sans);
+    font:400 1rem/1.5 var(--font-sans);
     -webkit-font-smoothing:antialiased;
   }
   h1,h2,h3,h4,strong,b,th{font-weight:600}
@@ -117,11 +117,11 @@
     color:#FFFFFF;font-weight:600;font-size:var(--fs-small);
   }
   .wordmark{font-weight:600;font-size:var(--fs-h3);line-height:1.2;color:var(--head)}
-  .wordmark small{display:block;font-weight:400;font-size:var(--fs-caption);line-height:1.3;color:var(--ink-2);margin-top:1px}
+  .wordmark small{display:block;font-weight:400;font-size:var(--fs-caption);letter-spacing:.027em;line-height:1.3;color:var(--ink-2);margin-top:1px}
 
   /* Hero */
   .hero{padding:40px 0 8px}
-  .eyebrow{font-size:var(--fs-caption);font-weight:500;color:var(--uw-text);margin:0 0 10px}
+  .eyebrow{font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;color:var(--uw-text);margin:0 0 10px}
   h1{
     line-height:1.15;font-size:var(--fs-h1);margin:0 0 14px;
     text-wrap:balance;color:var(--head);
@@ -138,23 +138,23 @@
   /* Next kickoff cards: solid team color */
   .next-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:620px){.next-grid{grid-template-columns:1fr}}
-  .next-card{border-radius:14px;overflow:hidden;color:#FFFFFF;box-shadow:var(--shadow)}
+  .next-card{border-radius:12px;overflow:hidden;color:#FFFFFF;box-shadow:var(--shadow)}
   .next-card.hawk{background:var(--hawk-blue)}
   .next-card.uw{background:var(--uw-purple)}
   .next-card .pad{padding:16px 18px 18px}
-  .next-tag{display:flex;align-items:center;gap:8px;font-size:var(--fs-caption);font-weight:500;margin-bottom:12px}
+  .next-tag{display:flex;align-items:center;gap:8px;font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;margin-bottom:12px}
   .next-card.hawk .next-tag{color:#A5E871}
   .next-card.uw .next-tag{color:var(--uw-gold)}
   .tagdot{width:8px;height:8px;border-radius:50%;background:currentColor}
   .next-match{font-weight:600;font-size:var(--fs-h2);line-height:1.2;margin-bottom:4px;color:#FFFFFF}
-  .next-match .at{color:rgba(255,255,255,.8);font-weight:400}
+  .next-match .at{color:rgba(255,255,255,.85);font-weight:400}
   .next-venue{color:rgba(255,255,255,.85);font-size:var(--fs-small);margin-bottom:12px}
-  .next-when{font-size:var(--fs-small);font-weight:600;color:rgba(255,255,255,.92)}
+  .next-when{font-size:var(--fs-small);font-weight:600;color:#FFFFFF}
   .next-card.hawk .next-when .t{color:#8FE04D}
   .next-card.uw .next-when .t{color:var(--uw-gold)}
-  .next-count{font-size:var(--fs-caption);color:rgba(255,255,255,.85);margin-top:4px}
+  .next-count{font-size:var(--fs-caption);letter-spacing:.027em;color:rgba(255,255,255,.85);margin-top:4px}
   .next-card .chips{margin-top:12px}
-  .next-card .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#FFFFFF}
+  .next-card .chip{background:rgba(255,255,255,.2);border-color:transparent;color:#FFFFFF}
 
   /* Service cheat sheet */
   .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -164,8 +164,8 @@
   .svc .dot{width:9px;height:9px;border-radius:50%;flex:none}
   .svc p{margin:0;color:var(--ink-2);font-size:var(--fs-small)}
   .svc p+p{margin-top:6px}
-  .svc .count{font-size:var(--fs-caption);font-weight:500;color:var(--ink-3);margin-top:8px}
-  .callout{border:1px solid transparent;border-radius:10px;background:var(--callout-bg);padding:14px 16px;margin:14px 0 0;color:var(--ink);font-size:var(--fs-body);box-shadow:0 0 0 1px var(--edge),var(--shadow)}
+  .svc .count{font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;color:var(--ink-3);margin-top:8px}
+  .callout{border:1px solid transparent;border-radius:12px;background:var(--callout-bg);padding:14px 16px;margin:14px 0 0;color:var(--ink);font-size:var(--fs-body);box-shadow:0 0 0 1px var(--edge),var(--shadow)}
   .callout.gold{border-color:var(--callout-gold-line);background:var(--callout-gold-bg)}
   .svc ul{margin:6px 0;padding-left:18px;color:var(--ink-2);font-size:var(--fs-small)}
   .callout ul{margin:6px 0 0;padding-left:20px}
@@ -193,10 +193,10 @@
   .chk input{accent-color:var(--hawk-green);width:16px;height:16px;cursor:pointer}
 
   /* Month groups & game cards */
-  .month{font-size:var(--fs-caption);font-weight:500;color:var(--ink-3);margin:26px 0 10px;display:flex;align-items:center;gap:12px}
+  .month{font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;color:var(--ink-3);margin:26px 0 10px;display:flex;align-items:center;gap:12px}
   .month::after{content:"";flex:1;height:1px;background:var(--line)}
   .games{display:flex;flex-direction:column;gap:10px}
-  .game{border:1px solid transparent;border-radius:13px;background:var(--paper);padding:13px 16px 14px;box-shadow:0 0 0 1px var(--edge),var(--shadow)}
+  .game{border:1px solid transparent;border-radius:12px;background:var(--paper);padding:13px 16px 14px;box-shadow:0 0 0 1px var(--edge),var(--shadow)}
   .game.hawks{background:var(--hawk-tint);border-color:var(--hawk-tint-line)}
   .game.uw{background:var(--uw-tint);border-color:var(--uw-tint-line)}
   .g-top{display:flex;align-items:baseline;gap:10px;margin-bottom:5px}
@@ -208,7 +208,7 @@
   .g-match{font-weight:600;font-size:var(--fs-h3);line-height:1.25;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .game.hawks .g-match{color:var(--hawk-text)}
   .game.uw .g-match{color:var(--uw-text)}
-  .g-match .at{font-size:var(--fs-caption);font-weight:400;color:var(--ink-3)}
+  .g-match .at{font-size:var(--fs-caption);letter-spacing:.027em;font-weight:400;color:var(--ink-3)}
   .g-note{color:var(--ink-2);font-size:var(--fs-small);margin-top:2px}
   .game.hawks .why{color:var(--hawk-green-ink)}
   .game.uw .why{color:var(--uw-gold-deep)}
@@ -216,8 +216,8 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .chip{
     display:inline-flex;align-items:center;gap:6px;
-    font-weight:600;font-size:var(--fs-caption);
-    border:1px solid var(--line);border-radius:7px;padding:3px 9px;
+    font-weight:600;font-size:var(--fs-caption);letter-spacing:.027em;
+    border:1px solid var(--line);border-radius:8px;padding:3px 9px;
     color:var(--ink);background:var(--paper);
   }
   .chip .dot{width:7px;height:7px;border-radius:50%;flex:none}
@@ -229,15 +229,15 @@
   /* Watchability pill */
   .watch{
     margin-left:auto;display:inline-flex;align-items:center;gap:6px;
-    font-size:var(--fs-caption);font-weight:600;
-    border-radius:7px;padding:3px 9px;border:1px solid transparent;white-space:nowrap;
+    font-size:var(--fs-caption);letter-spacing:.027em;font-weight:600;
+    border-radius:8px;padding:3px 9px;border:1px solid transparent;white-space:nowrap;
   }
   .w-yes{color:var(--yes);background:var(--yes-bg);border-color:var(--yes-line)}
   .w-mobile{color:var(--mobile);background:var(--mobile-bg);border-color:var(--mobile-line)}
   .w-replay{color:var(--replay);background:var(--replay-bg);border-color:var(--replay-line)}
   .w-no{color:var(--no);background:var(--no-bg);border-color:var(--no-line)}
   .w-tbd{color:var(--ink-3);background:var(--paper-2);border-color:var(--line)}
-  .game.big .watch,.next-card .watch{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#FFFFFF}
+  .game.big .watch,.next-card .watch{background:rgba(255,255,255,.2);border-color:transparent;color:#FFFFFF}
 
   /* Subscription picker */
   .subs{display:flex;gap:var(--control-gap);flex-wrap:wrap;margin-top:4px}
@@ -251,22 +251,22 @@
   .sub-toggle.on{background:var(--sel-bg);border-color:var(--sel-bg);color:#FFFFFF}
   .sub-toggle:has(input:focus-visible){outline:2px solid var(--hawk-text);outline-offset:2px}
   .sub-note{font-size:var(--fs-small);color:var(--ink-3);margin-top:10px}
-  .g-status{margin-left:auto;font-size:var(--fs-caption);font-weight:500;color:var(--ink-3)}
+  .g-status{margin-left:auto;font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;color:var(--ink-3)}
   .g-status.final{color:var(--ink-2)}
   .g-status.live{color:var(--live)}
-  .badge-wk{font-size:var(--fs-caption);font-weight:500;color:var(--ink-3)}
+  .badge-wk{font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;color:var(--ink-3)}
 
   /* Marquee games: solid team color */
   .game.big.hawks{background:var(--hawk-blue);border-color:var(--hawk-blue)}
   .game.big.uw{background:var(--uw-purple);border-color:var(--uw-purple)}
-  .game.big .g-date,.game.big .badge-wk{color:rgba(255,255,255,.8)}
+  .game.big .g-date,.game.big .badge-wk{color:rgba(255,255,255,.85)}
   .game.big .g-match{color:#FFFFFF}
-  .game.big .g-match .at{color:rgba(255,255,255,.8)}
+  .game.big .g-match .at{color:rgba(255,255,255,.85)}
   .game.big .g-note{color:rgba(255,255,255,.85)}
   .game.big.hawks .g-time,.game.big.hawks .why{color:#8FE04D}
   .game.big.uw .g-time,.game.big.uw .why{color:var(--uw-gold)}
-  .game.big .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#FFFFFF}
-  .game.big .g-status{color:rgba(255,255,255,.8)}
+  .game.big .chip{background:rgba(255,255,255,.2);border-color:transparent;color:#FFFFFF}
+  .game.big .g-status{color:rgba(255,255,255,.85)}
   .g-status.win{color:var(--yes)}
   .g-status.loss{color:var(--no)}
   .game.big .g-status.win{color:#A5E871}
@@ -274,12 +274,12 @@
 
 
   .bye{
-    border:1px dashed var(--line);border-radius:13px;padding:11px 16px;
-    color:var(--ink-3);font-size:var(--fs-caption);font-weight:500;
+    border:1px dashed var(--line);border-radius:12px;padding:11px 16px;
+    color:var(--ink-3);font-size:var(--fs-caption);letter-spacing:.027em;font-weight:500;
   }
   .empty{color:var(--ink-3);padding:30px 0;text-align:center;display:none}
 
-  footer{margin-top:56px;border-top:1px solid var(--line-soft);padding-top:18px;color:var(--ink-3);font-size:var(--fs-small)}
+  footer{margin-top:56px;color:var(--ink-3);font-size:var(--fs-small)}
   footer p{margin:0 0 6px;max-width:70ch}
 
   @media(max-width:640px){h1{font-size:var(--fs-h2)}}
@@ -302,13 +302,13 @@
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
   <section class="hero">
     <p class="eyebrow">Seahawks + Washington Huskies · Preseason through Week 18</p>
     <h1>Seattle football kickoffs<br><span class="dim">and streaming services</span></h1>
     <p class="lede">The defending Super Bowl LX champions open at home against New England on a Wednesday night. The Apple Cup opens the college season at Husky Stadium.</p>
 
-    <div class="next-grid" id="nextGrid"></div>
+    <div class="next-grid" id="nextGrid" aria-live="polite"></div>
   </section>
 
   <section>
@@ -316,10 +316,10 @@
     <p class="sub">You watch from outside the Seahawks' home market, so the regional Sunday-afternoon games need Sunday Ticket. National broadcasts and every Husky game work anywhere.</p>
     <div class="svc-grid">
       <div class="svc"><h3><span class="dot d-st"></span>NFL Sunday Ticket</h3><p>NFL Sunday Ticket is the main service for out-of-market fans. It carries every regional Sunday-afternoon FOX and CBS game, through YouTube or YouTube TV. Without it, most Seahawks Sunday games do not air in West Michigan.</p><div class="count" data-svc-count="Sunday Ticket"></div></div>
-      <div class="svc"><h3><span class="dot d-foxone"></span>FOX One</h3><p>FOX One streams FOX, FS1, FS2, and Big Ten Network (BTN), including your live local FOX station. It covers the national FOX games (the Saturday Eagles game, Christmas vs. the Rams) and every Husky game on FOX, FS1, or BTN.</p><p>Prices: $19.99/mo or $199.99/yr, $39.99/mo bundled with ESPN Unlimited, or $15/mo as a Verizon myPlan or myHome perk. The B1G+ add-on covers only events that are not on TV, so you don't need it for football.</p><div class="count" data-svc-count="FOX One,BTN"></div></div>
-      <div class="svc"><h3><span class="dot d-peacock"></span>Peacock</h3><p>Peacock streams the NBC games: the Wednesday-night opener, Sunday Night Football vs. Kansas City, the Apple Cup, and Washington at USC on Big Ten Saturday Night.</p><div class="count" data-svc-count="Peacock"></div></div>
+      <div class="svc"><h3><span class="dot d-peacock"></span>Peacock</h3><p>Peacock streams the NBC games. For the Seahawks, those are the Wednesday-night opener and Sunday Night Football vs. Kansas City. For the Huskies, they are the Apple Cup and Washington at USC on Big Ten Saturday Night.</p><div class="count" data-svc-count="Peacock"></div></div>
       <div class="svc"><h3><span class="dot d-espn"></span>ESPN Unlimited</h3><p>ESPN Unlimited streams both Monday Night Football home games: Bears in November and Cowboys in December.</p><div class="count" data-svc-count="ESPN Unlimited"></div></div>
       <div class="svc"><h3><span class="dot d-prime"></span>Prime Video</h3><p>Prime Video has one game: Thursday night at Denver in Week 6. NFL+ streams every primetime game on phones and tablets, so you can watch that game without Prime.</p><div class="count" data-svc-count="Prime Video"></div></div>
+      <div class="svc"><h3><span class="dot d-foxone"></span>FOX One</h3><p>FOX One streams FOX, FS1, FS2, and Big Ten Network (BTN), including your live local FOX station. It covers the national FOX games (the Saturday Eagles game, Christmas vs. the Rams) and every Husky game on FOX, FS1, or BTN.</p><p>Prices: $19.99/mo or $199.99/yr, $39.99/mo bundled with ESPN Unlimited, or $15/mo as a Verizon myPlan or myHome perk. The B1G+ add-on covers only events that are not on TV, so you don't need it for football.</p><div class="count" data-svc-count="FOX One,BTN"></div></div>
       <div class="svc"><h3><span class="dot d-nflplus"></span>NFL+ Premium</h3><p>NFL+ Premium is the best value for a Seahawks fan outside Seattle. It includes:</p><ul><li>Live out-of-market preseason games (both KING 5-only broadcasts)</li><li>Live primetime games on a phone or tablet, including Sunday Night Football, Monday Night Football, and Prime's Thursday Night Football</li><li>Full and condensed replays of every game, including the regional Sunday games that air live only on Sunday Ticket</li><li>NFL RedZone and NFL Network</li></ul><p>Live games play only on phones and tablets, and you cannot cast them. Replays play on smart TVs and streaming boxes. $14.99/mo or $99.99/yr. The 20% annual discount (about $80) ended September 21.</p><div class="count" data-svc-count="NFL+"></div></div>
     </div>
     <div class="callout"><b>Grand Rapids is its own TV market.</b> The local FOX (WXMI 17) and CBS (WWMT 3) stations usually carry the Lions' window, so Seattle's regional Sunday games rarely air there. If a network puts the Seahawks in the national doubleheader window, the game is free over the air. Check the weekly coverage maps at 506sports.com before each Sunday.</div>
@@ -353,7 +353,7 @@
     <p>Flex scheduling can move late-season NFL games. The NFL sets the Week 18 kickoffs after Week 17. The Big Ten announces its times and networks during the season.</p>
     <p>Home venues: Lumen Field (Seahawks) and Husky Stadium (Washington).</p>
   </footer>
-</div>
+</main>
 
 <script>
 const SVC_DOTS = {
