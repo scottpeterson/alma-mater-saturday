@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T16:53:31-06:00",
+ "fetched_at": "2026-12-19T17:13:30-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -398,7 +398,7 @@
      "live_feed": null,
      "odds": {
       "line": {
-       "provider": "Draft Kings",
+       "provider": "DraftKings",
        "details": "WASH -9.5",
        "over_under": 49.5,
        "home_ml": -325,
@@ -1776,7 +1776,7 @@
   "wheaton": {
    "record": "13-0",
    "conf_record": null,
-   "standing": "4th in Div II/III",
+   "standing": "6th in Div II/III",
    "games": [
     {
      "id": "401907850",
@@ -2195,12 +2195,12 @@
       "ESPN+"
      ],
      "state": "in",
-     "status": "Halftime",
-     "pf": 0,
-     "pa": 24,
+     "status": "13:01 - 4th",
+     "pf": null,
+     "pa": null,
      "result": null,
-     "clock": "0:00",
-     "period": 2,
+     "clock": "13:01",
+     "period": 4,
      "group": "35",
      "round": "NCAA semifinal",
      "live_stats": "https://www.ncaa.com/game/6664035",
@@ -2231,7 +2231,7 @@
      "label": "Passing",
      "name": "Mark Forcucci",
      "jersey": "5",
-     "line": "219/329, 2692 yds, 8.2 YPA, 29 TD, 7 INT, 160.13 rating",
+     "line": "242/367, 2808 yds, 7.7 YPA, 29 TD, 9 INT, 151.38 rating",
      "position": "QB",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Forcucci_Mark.jpg?width=200&quality=90"
@@ -2240,7 +2240,7 @@
      "label": "Rushing",
      "name": "Matt Crider",
      "jersey": "32",
-     "line": "119 car, 550 yds, 9 TD, 4.6 avg",
+     "line": "122 car, 556 yds, 9 TD, 4.6 avg",
      "position": "RB",
      "year": "Junior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Crider_Matt.jpg?width=200&quality=90"
@@ -2249,7 +2249,7 @@
      "label": "Receiving",
      "name": "Seth Kortenhoeven",
      "jersey": "4",
-     "line": "70 rec, 1010 yds, 11 TD, 14.43 avg",
+     "line": "74 rec, 1051 yds, 11 TD, 14.20 avg",
      "position": "WR",
      "year": "Senior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Kortenhoeven_Seth.jpg?width=200&quality=90"
@@ -2258,7 +2258,7 @@
      "label": "Tackles",
      "name": "Zeke Harris",
      "jersey": "8",
-     "line": "128.0 tackles, 18.5 TFL, 4.0 sacks",
+     "line": "138.0 tackles, 18.5 TFL, 4.0 sacks",
      "position": "LB",
      "year": "Junior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Harris_Zeke.jpg?width=200&quality=90"
@@ -2276,7 +2276,7 @@
      "label": "Interceptions",
      "name": "Brett Dieter",
      "jersey": "5",
-     "line": "4 INT, 6 PBU, 70.0 tackles",
+     "line": "4 INT, 7 PBU, 80.0 tackles",
      "position": "DB",
      "year": "Junior",
      "headshot": "https://athletics.wheaton.edu/images/2026/8/21/Player_Headshots_Dieter_Brett.jpg?width=200&quality=90"
@@ -2348,7 +2348,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-19T16:54:28-06:00",
+  "fetched": "2026-12-19T17:13:56-06:00",
   "teams": {
    "calvin": {
     "predictive": {
@@ -2554,9 +2554,7 @@
   "sos_count": 3904,
   "simulation_count": 40
  },
- "errors": [
-  "Indiana live stats links: The read operation timed out"
- ],
+ "errors": [],
  "stale": {},
  "hansen_week": "/projections/2026/round-5/"
 }
