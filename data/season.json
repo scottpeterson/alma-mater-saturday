@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T14:42:47-06:00",
+ "fetched_at": "2026-12-19T15:02:49-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -478,7 +478,7 @@
   "indiana": {
    "record": "11-2",
    "conf_record": null,
-   "standing": "1st in Big Ten",
+   "standing": "2nd in Big Ten",
    "games": [
     {
      "id": "401858425",
@@ -2195,11 +2195,11 @@
       "ESPN+"
      ],
      "state": "in",
-     "status": "10:05 - 1st",
+     "status": "End of 1st",
      "pf": null,
      "pa": null,
      "result": null,
-     "clock": "10:05",
+     "clock": "0:00",
      "period": 1,
      "group": "35",
      "round": "NCAA semifinal",
@@ -2348,7 +2348,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-19T14:42:57-06:00",
+  "fetched": "2026-12-19T15:03:03-06:00",
   "teams": {
    "calvin": {
     "predictive": {
