@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T17:13:30-06:00",
+ "fetched_at": "2026-12-19T17:33:36-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -2194,37 +2194,25 @@
      "broadcasts": [
       "ESPN+"
      ],
-     "state": "in",
-     "status": "13:01 - 4th",
-     "pf": null,
-     "pa": null,
-     "result": null,
-     "clock": "13:01",
+     "state": "post",
+     "status": "Final",
+     "pf": 0,
+     "pa": 31,
+     "result": "L",
+     "clock": "0:00",
      "period": 4,
      "group": "35",
      "round": "NCAA semifinal",
      "live_stats": "https://www.ncaa.com/game/6664035",
-     "live_feed": null,
-     "odds": {
-      "win_prob": {
-       "source": "Hansen Ratings",
-       "pct": 32.1
-      },
-      "projection": {
-       "source": "Hansen Ratings",
-       "mine": 21,
-       "opp": 28,
-       "total": 49.4
-      }
-     }
+     "live_feed": null
     }
    ],
-   "played": 13,
+   "played": 14,
    "pf": 507,
-   "pa": 109,
-   "diff": 398,
+   "pa": 140,
+   "diff": 367,
    "wins": 13,
-   "losses": 0,
+   "losses": 1,
    "ties": 0,
    "players": [
     {
@@ -2348,7 +2336,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-19T17:13:56-06:00",
+  "fetched": "2026-12-19T17:33:48-06:00",
   "teams": {
    "calvin": {
     "predictive": {
