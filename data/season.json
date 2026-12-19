@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T11:37:58-06:00",
+ "fetched_at": "2026-12-19T09:01:31-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -399,14 +399,14 @@
      "odds": {
       "line": {
        "provider": "Draft Kings",
-       "details": "WASH -8.5",
+       "details": "WASH -9.5",
        "over_under": 49.5,
-       "home_ml": -305,
-       "away_ml": 245
+       "home_ml": -325,
+       "away_ml": 260
       },
       "win_prob": {
        "source": "ESPN matchup predictor",
-       "pct": 62.6
+       "pct": 62.2
       }
      }
     }
@@ -891,37 +891,24 @@
       "ESPN",
       "ERADM"
      ],
-     "state": "pre",
-     "status": "12/18 - 8:00 PM EST",
-     "pf": null,
-     "pa": null,
-     "result": null,
+     "state": "post",
+     "status": "Final",
+     "pf": 21,
+     "pa": 31,
+     "result": "L",
      "clock": "0:00",
-     "period": 0,
+     "period": 4,
      "group": "80",
      "live_stats": null,
-     "live_feed": null,
-     "odds": {
-      "line": {
-       "provider": "Draft Kings",
-       "details": "IU -1.5",
-       "over_under": 44.5,
-       "home_ml": -102,
-       "away_ml": -118
-      },
-      "win_prob": {
-       "source": "ESPN matchup predictor",
-       "pct": 48.3
-      }
-     }
+     "live_feed": null
     }
    ],
-   "played": 13,
-   "pf": 415,
-   "pa": 187,
-   "diff": 228,
+   "played": 14,
+   "pf": 436,
+   "pa": 218,
+   "diff": 218,
    "wins": 11,
-   "losses": 2,
+   "losses": 3,
    "ties": 0,
    "players": [
     {
@@ -931,7 +918,7 @@
      "jersey": "10",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4685401.png",
-     "line": "156/254, 2380 YDS, 9.4 YPA, 25 TD, 2 INT"
+     "line": "172/278, 2604 YDS, 9.4 YPA, 27 TD, 4 INT"
     },
     {
      "label": "Rushing",
@@ -940,7 +927,7 @@
      "jersey": "29",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5091725.png",
-     "line": "194 CAR, 1012 YDS, 5 TD"
+     "line": "211 CAR, 1093 YDS, 6 TD"
     },
     {
      "label": "Receiving",
@@ -949,7 +936,7 @@
      "jersey": "80",
      "year": "Junior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5146735.png",
-     "line": "67 REC, 1293 YDS, 14 TD"
+     "line": "73 REC, 1409 YDS, 15 TD"
     },
     {
      "label": "Tackles",
@@ -958,7 +945,7 @@
      "jersey": "46",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4819232.png",
-     "line": "93 tackles"
+     "line": "104 tackles"
     },
     {
      "label": "Sacks",
@@ -967,7 +954,7 @@
      "jersey": "12",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4857878.png",
-     "line": "10 sacks"
+     "line": "10.5 sacks"
     },
     {
      "label": "Interceptions",
@@ -2361,7 +2348,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-18T11:38:15-06:00",
+  "fetched": "2026-12-19T09:01:48-06:00",
   "teams": {
    "calvin": {
     "predictive": {
