@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T03:28:06-06:00",
+ "fetched_at": "2026-12-20T11:08:51-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -399,7 +399,7 @@
      "odds": {
       "line": {
        "provider": "DraftKings",
-       "details": "WASH -9.5",
+       "details": "WASH -8.5",
        "over_under": 49.5,
        "home_ml": -325,
        "away_ml": 260
@@ -2336,7 +2336,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-20T03:28:19-06:00",
+  "fetched": "2026-12-20T11:09:02-06:00",
   "teams": {
    "calvin": {
     "predictive": {
