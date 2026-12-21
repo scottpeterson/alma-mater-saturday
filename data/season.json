@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T11:08:51-06:00",
+ "fetched_at": "2026-12-21T11:07:29-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -399,10 +399,10 @@
      "odds": {
       "line": {
        "provider": "DraftKings",
-       "details": "WASH -8.5",
+       "details": "WASH -9.5",
        "over_under": 49.5,
-       "home_ml": -325,
-       "away_ml": 260
+       "home_ml": -355,
+       "away_ml": 280
       },
       "win_prob": {
        "source": "ESPN matchup predictor",
@@ -2336,7 +2336,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-20T11:09:02-06:00",
+  "fetched": "2026-12-21T11:07:41-06:00",
   "teams": {
    "calvin": {
     "predictive": {
