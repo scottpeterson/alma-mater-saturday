@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-22T13:07:09-06:00",
+ "fetched_at": "2026-12-23T12:55:27-06:00",
  "season": 2026,
  "teams": {
   "washington": {
    "record": "8-4",
    "conf_record": null,
-   "standing": "5th in Big Ten",
+   "standing": "8th in Big Ten",
    "games": [
     {
      "id": "401858437",
@@ -370,7 +370,7 @@
     {
      "id": "401874411",
      "week": 1,
-     "date": "2026-12-23T01:30Z",
+     "date": "2026-12-23T01:40Z",
      "time_tbd": false,
      "home": true,
      "neutral": true,
@@ -386,36 +386,23 @@
      "broadcasts": [
       "ESPN"
      ],
-     "state": "pre",
-     "status": "12/22 - 8:30 PM EST",
-     "pf": null,
-     "pa": null,
-     "result": null,
+     "state": "post",
+     "status": "Final",
+     "pf": 41,
+     "pa": 23,
+     "result": "W",
      "clock": "0:00",
-     "period": 0,
+     "period": 4,
      "group": "80",
-     "live_stats": null,
-     "live_feed": null,
-     "odds": {
-      "line": {
-       "provider": "DraftKings",
-       "details": "WASH -9.5",
-       "over_under": 47.5,
-       "home_ml": -355,
-       "away_ml": 280
-      },
-      "win_prob": {
-       "source": "ESPN matchup predictor",
-       "pct": 62.1
-      }
-     }
+     "live_stats": "https://stats.statbroadcast.com/broadcast/?id=695407&vislive=wash",
+     "live_feed": null
     }
    ],
-   "played": 12,
-   "pf": 318,
-   "pa": 262,
-   "diff": 56,
-   "wins": 8,
+   "played": 13,
+   "pf": 359,
+   "pa": 285,
+   "diff": 74,
+   "wins": 9,
    "losses": 4,
    "ties": 0,
    "players": [
@@ -426,7 +413,7 @@
      "jersey": "1",
      "year": "Junior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5079653.png",
-     "line": "216/333, 2452 YDS, 7.4 YPA, 17 TD, 5 INT"
+     "line": "240/367, 2727 YDS, 7.4 YPA, 18 TD, 5 INT"
     },
     {
      "label": "Rushing",
@@ -435,7 +422,7 @@
      "jersey": "1",
      "year": "Junior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5079653.png",
-     "line": "105 CAR, 389 YDS, 4 TD"
+     "line": "115 CAR, 420 YDS, 5 TD"
     },
     {
      "label": "Receiving",
@@ -444,7 +431,7 @@
      "jersey": "8",
      "year": "Sophomore",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5141559.png",
-     "line": "68 REC, 1057 YDS, 6 TD"
+     "line": "72 REC, 1123 YDS, 6 TD"
     },
     {
      "label": "Tackles",
@@ -453,16 +440,16 @@
      "jersey": "7",
      "year": "Senior",
      "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5152504.png",
-     "line": "86 tackles"
+     "line": "96 tackles"
     },
     {
      "label": "Sacks",
-     "name": "Jacob Manu",
-     "position": "LB",
-     "jersey": "9",
+     "name": "Alex McLaughlin",
+     "position": "S",
+     "jersey": "7",
      "year": "Senior",
-     "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/4896317.png",
-     "line": "3 sacks"
+     "headshot": "https://a.espncdn.com/i/headshots/college-football/players/full/5152504.png",
+     "line": "4 sacks"
     },
     {
      "label": "Interceptions",
@@ -2336,7 +2323,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-22T13:07:23-06:00",
+  "fetched": "2026-12-23T12:55:46-06:00",
   "teams": {
    "calvin": {
     "predictive": {
