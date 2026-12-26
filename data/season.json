@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T11:07:41-06:00",
+ "fetched_at": "2026-12-26T11:27:31-06:00",
  "season": 2026,
  "teams": {
   "washington": {
@@ -2323,7 +2323,7 @@
   "refreshed": "2026-10-21T08:55:05-05:00"
  },
  "hansen": {
-  "fetched": "2026-12-26T11:08:02-06:00",
+  "fetched": "2026-12-26T11:28:25-06:00",
   "teams": {
    "calvin": {
     "predictive": {
@@ -2529,7 +2529,9 @@
   "sos_count": 4148,
   "simulation_count": 40
  },
- "errors": [],
+ "errors": [
+  "Indiana live stats links: The read operation timed out"
+ ],
  "stale": {},
  "hansen_week": "/projections/2026/round-6/"
 }
